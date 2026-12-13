@@ -826,6 +826,9 @@ body[data-view^="read-"] .readbar{display:block}
 .waitnext[hidden]{display:none}
 .waitnext p{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .waitnext div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.bagbtn b.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.bagbtn b.bump,.found{animation:none}}
 .srch mark{background:rgba(213,181,216,.3);color:inherit;border-radius:3px;padding:0 1px}
 .found{animation:found 2.4s ease;border-radius:8px}
 @keyframes found{0%,55%{background:rgba(213,181,216,.3);box-shadow:0 0 0 8px rgba(213,181,216,.3)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
@@ -2351,7 +2354,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
           <button type="button" class="chip" data-len="long" aria-pressed="false">A whole evening</button>
         </div>
         <div class="deckcard" aria-live="polite"><small>Tonight</small><p id="spinq">Press spin.</p><span id="spinn"></span></div>
-        <div class="row"><button type="button" class="btn" id="spinbtn">Spin</button></div>
+        <div class="row"><button type="button" class="btn" id="spinbtn">Spin</button><button type="button" class="btn ghost" id="spinplan" hidden>Plan this night in the app</button></div>
       </div>
 
       <div class="game" id="game-know" hidden>
@@ -2891,6 +2894,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     }
     function draw(){
       var s=sum(),m=s.m,p=s.p,n=s.n,h='';
+      if(cnt.textContent!==String(n)&&n){cnt.classList.remove('bump');void cnt.offsetWidth;cnt.classList.add('bump');}
       cnt.textContent=n; cnt.hidden=!n; btn.setAttribute('aria-label','Open your bag, '+n+(n===1?' item':' items'));
       try{localStorage.setItem('saffra-bag',JSON.stringify(bag));}catch(e){}
       note();
@@ -3098,7 +3102,11 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     $('lk-off').addEventListener('click',function(){var p=get(PK,{});delete p.lock;put(PK,p);lkDraw();$('lk-msg').textContent='Lock is off.';});
     var farm=false;$('ap-forgot').addEventListener('click',function(){if(!farm){farm=true;this.textContent='Tap again to erase everything and unlock';return;}farm=false;this.textContent='Forgot it? Reset the app';try{[KEY,PK,FK,'saffra-tv'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}gate();drawToday();});
     shuffle();drawTrivia();idea();favs();drawToday();gate();
-    window.addEventListener('hashchange',function(){if(location.hash==='#app'){sel=ago(0);gate();drawToday();}});
+    /* an idea sent over from the date night spinner lands in the planner */
+    function planned(){var pl=null;try{pl=sessionStorage.getItem('saffra-plan');}catch(e){}if(!pl||document.body.getAttribute('data-view')!=='app')return;try{sessionStorage.removeItem('saffra-plan');}catch(e){}
+      tab('ideas');$('dn-what').value=pl.slice(0,120);$('dn-msg').textContent='Pick a day and save it.';setTimeout(function(){$('dn-when').scrollIntoView({block:'center'});try{$('dn-when').focus({preventScroll:true});}catch(e){}},90);}
+    planned();
+    window.addEventListener('hashchange',function(){if(location.hash==='#app'){sel=ago(0);gate();drawToday();planned();}});
     /* install */
     var deferred=null,ua=navigator.userAgent||'',ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
     window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
@@ -3308,7 +3316,8 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
   function press(sel,attr,val){document.querySelectorAll(sel).forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute(attr)===val);});}
   document.querySelectorAll('[data-where]').forEach(function(b){b.addEventListener('click',function(){where=b.getAttribute('data-where');press('[data-where]','data-where',where);});});
   document.querySelectorAll('[data-len]').forEach(function(b){b.addEventListener('click',function(){len=b.getAttribute('data-len');press('[data-len]','data-len',len);});});
-  document.getElementById('spinbtn').addEventListener('click',function(){var list=IDEAS[where][len],q;do{q=list[Math.floor(Math.random()*list.length)];}while(q===lastIdea&&list.length>1);lastIdea=q;document.getElementById('spinq').textContent=q;document.getElementById('spinn').textContent=(where==='home'?'At home':'Going out')+' · '+(len==='short'?'30 minutes':'A whole evening');this.textContent='Spin again';});
+  document.getElementById('spinbtn').addEventListener('click',function(){var list=IDEAS[where][len],q;do{q=list[Math.floor(Math.random()*list.length)];}while(q===lastIdea&&list.length>1);lastIdea=q;document.getElementById('spinq').textContent=q;document.getElementById('spinn').textContent=(where==='home'?'At home':'Going out')+' · '+(len==='short'?'30 minutes':'A whole evening');this.textContent='Spin again';document.getElementById('spinplan').hidden=false;});
+  document.getElementById('spinplan').addEventListener('click',function(){try{sessionStorage.setItem('saffra-plan',lastIdea);}catch(e){}if(document.documentElement.hasAttribute('data-pages'))location.href=(PAGE?'../':'')+'app/';else location.hash='#app';});
   var KQ=["What is your partner's comfort food?","What would your partner order at a coffee shop?","What is your partner's dream holiday?","What song does your partner sing in the car?","What is the first thing your partner does in the morning?","What small thing annoys your partner most?","What is your partner most proud of?","How does your partner like to be cheered up?","What is your partner's favorite way to spend a free evening?","What was your partner's first job?","Which snack does your partner reach for first?","Which chore does your partner dislike most?","Which film can your partner watch again and again?","What is your partner's favorite season?","What is your partner's usual drink order?","What does your partner do first when they get home?","What is your partner's hidden talent?","What is the best compliment your partner has ever had?","What would your partner pick for a last-minute weekend away?","What is your partner's favorite thing you cook?"];
   var kq=[],ki=0,ks=[0,0];
   function kdraw(){var done=ki>=8; document.getElementById('kbtns').hidden=false;

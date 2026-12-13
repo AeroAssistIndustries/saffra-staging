@@ -225,6 +225,15 @@ async def main():
         for _ in range(10):
             ts.add(await pg.evaluate("document.getElementById('totq').textContent")); await pg.click('#totsame')
         ok('games: This or that plays 10 different rounds and ends', len(ts) == 10 and '10 of 10 matched' in await pg.evaluate("document.getElementById('totq').textContent"), len(ts))
+        await pg.click('#g-spin'); ok('games: plan button waits for a spin', await pg.evaluate("document.getElementById('spinplan').hidden"))
+        await pg.click('#spinbtn'); idea = await pg.evaluate("document.getElementById('spinq').textContent")
+        await pg.click('#spinplan'); await pg.wait_for_load_state('load'); await pg.wait_for_timeout(600)
+        st = await pg.evaluate("({url:location.pathname,ideas:!document.getElementById('ap-ideas').hidden,what:document.getElementById('dn-what').value,msg:document.getElementById('dn-msg').textContent})")
+        ok('games: spinner idea lands in the app planner', st['url'].endswith('/app/') and st['ideas'] and st['what'] == idea[:120] and 'Pick a day' in st['msg'], st)
+        await pg.fill('#dn-when', '2030-01-15'); await pg.click('#dn-save'); await pg.click('[data-ap="today"]'); await pg.wait_for_timeout(200)
+        ok('games: planned date counts down on Today', await pg.evaluate("!document.getElementById('ap-datecard').hidden && document.getElementById('ap-datewhat').textContent") == idea[:120])
+        await pg.reload(); await pg.wait_for_timeout(400)
+        ok('games: the idea is used once, not on every visit', await pg.evaluate("!document.getElementById('ap-today').hidden"))
         ok('games: no script errors', not errs, errs[:3])
         await ctx.close(); await b.close()
     bad = [r for r in res if not r[1]]

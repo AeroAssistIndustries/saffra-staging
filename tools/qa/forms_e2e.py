@@ -1,11 +1,12 @@
 """End-to-end test of the real form handler (PHP) with the connected build.
 
-Start it first:
-    mkdir -p /tmp/saffra-live/public && tools/... build with the `api` flag into /tmp/saffra-live/public
-      (SAFFRA_SRC=<folder holding src/index.html as index.html plus img, fonts, 404.html, sw.js, manifest>
-       python3 tools/build_pages.py https://staging.example/ /tmp/saffra-live/public api)
+Start it first, from the repo folder:
+    mkdir -p /tmp/saffra-live/src /tmp/saffra-live/public
+    cp src/index.html 404.html sw.js manifest.webmanifest /tmp/saffra-live/src/ && cp -r img fonts /tmp/saffra-live/src/
+    SAFFRA_SRC=/tmp/saffra-live/src python3 tools/build_pages.py https://staging.example/ /tmp/saffra-live/public api
     php -S 127.0.0.1:8770 -t /tmp/saffra-live/public
-Submissions land in /tmp/saffra-live/saffra-data/*.csv. Delete that folder between runs (the handler limits each visitor to 6 sends per 10 minutes).
+Submissions land in /tmp/saffra-live/saffra-data/*.csv. Delete that folder between runs: the handler
+limits each visitor to 6 sends per 10 minutes.
 """
 import asyncio, csv, glob, os
 from playwright.async_api import async_playwright
