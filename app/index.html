@@ -801,6 +801,13 @@ body[data-view^="read-"] .readbar{display:block}
   footer .legalrow{grid-area:legal}
   footer .copy{grid-area:copy}
 }
+.tq{display:grid;grid-template-columns:1fr auto;gap:18px 28px;align-items:center;border-radius:26px;padding:28px 32px;margin-bottom:22px;background:linear-gradient(150deg,#f6f1f7,#efe9f1 55%,#c5b9c9);color:var(--ink);position:relative;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.tq::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--line)}
+.tq small{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--gold-ink)}
+.tq p{font-family:var(--display);font-size:clamp(24px,3vw,32px);line-height:1.15;max-width:30ch;margin-top:8px;min-height:2.3em}
+.tqa{display:grid;gap:10px;justify-items:center}
+.tqlink{font-size:14px;color:#6f556b;text-underline-offset:3px}
+@media(max-width:700px){.tq{grid-template-columns:1fr;padding:24px}.tqa{grid-auto-flow:column;justify-content:start;align-items:center;gap:16px}}
 .jfilter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-10px 0 28px}
 .jfilter .chip{min-height:40px}
 .jfilter span{font-size:13.5px;color:var(--muted);margin-left:6px}
@@ -1541,6 +1548,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
 <section id="more" style="padding-top:24px">
   <div class="wrap">
     <div class="head"><p class="eyebrow">More than a gummy</p><h2>Come for the ritual. Stay to play.</h2><p class="muted">Free things to do together, whether or not you ever buy a jar.</p></div>
+    <div class="tq"><div><small>Tonight's question</small><p id="tqq" aria-live="polite">What is a small thing I do that makes your day better?</p></div><div class="tqa"><button type="button" class="btn dark small" id="tqn">Another one</button><a class="tqlink" href="../play/">Play the full deck</a></div></div>
     <div class="tiles">
       <a class="tile" href="../app/"><span class="n">App</span><h3>Saffra Together</h3><p class="muted">A private daily check-in for two, with insights, trivia and ideas for tonight.</p><span class="go">Open or install</span></a>
       <a class="tile" href="../play/"><span class="n">Play</span><h3>Games for two</h3><p class="muted">A question deck, a date night spinner, two quick games and a 30-day ritual tracker.</p><span class="go">Play now</span></a>
@@ -3077,6 +3085,14 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     });
     function all(){ups.forEach(function(f){f();});}
     window.addEventListener('resize',all);window.addEventListener('hashchange',function(){setTimeout(all,60);});window.addEventListener('load',all);
+  })();
+  /* tonight's question on the home page */
+  (function(){
+    var q=document.getElementById('tqq'),b=document.getElementById('tqn'),i=0,L=[];if(!q||!b)return;
+    function list(){if(!L.length&&typeof DECK!=='undefined'&&DECK)L=(DECK.light||[]).concat(DECK.deeper||[]);return L;}
+    function show(){var l=list();if(l.length)q.textContent=l[i%l.length];}
+    setTimeout(function(){var l=list(),d=new Date();if(!l.length)return;i=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5)%l.length;show();},0);
+    b.addEventListener('click',function(){i++;show();});
   })();
   /* journal topics */
   (function(){
