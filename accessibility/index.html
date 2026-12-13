@@ -659,6 +659,29 @@ footer .copy{font-size:12.5px}
 .hs-pause{margin-left:auto}.hs-pause .pl{display:none}.hs-pause[aria-pressed=true] .pl{display:block}.hs-pause[aria-pressed=true] .pa{display:none}
 @media(max-width:900px){.hs-slide{grid-template-columns:1fr;gap:0;align-content:start}.hs .shot{min-height:0;padding:14px 0 6px}.hs .shot img{max-height:250px}.aura,.orbit{width:min(72%,270px)}.hs .stars{display:none}.hs p.lead{font-size:17px;margin-top:14px}.hs{padding-top:34px}.hs .copy{padding-bottom:4px}.hs-glow{width:90vw;right:-20%;top:40%}.jar.ten b{font-size:120px}.hs-nav{padding-bottom:20px}}
 @media (prefers-reduced-motion:reduce){.hs-slide .r,.hs-slide .jar{opacity:1}.hs-dots button.on i{width:100%}}
+
+/* hero slider photos */
+.hs .shot.has-ph{display:block;position:relative;height:min(64vh,560px);min-height:430px}
+.ph{position:absolute;right:0;top:0;height:100%;width:70%;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);border:1px solid rgba(213,181,216,.45);z-index:1;background:#5a2440}
+.k-wide .ph{width:100%;border-radius:260px 260px 28px 28px}
+.hs .ph img{width:100%;height:100%;max-height:none;object-fit:cover;animation:kb 16s ease-in-out infinite alternate;filter:none}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(76,17,45,0) 55%,rgba(76,17,45,.55))}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14) translateY(-2%)}}
+.hs-slide .ph{clip-path:inset(100% 0 0 0)}
+.hs-slide.on .ph,.hs-slide.out .ph{clip-path:inset(0)}
+.hs-slide.on .ph{animation:phin 1.2s cubic-bezier(.16,.84,.24,1) .05s both}
+@keyframes phin{from{clip-path:inset(100% 0 0 0);transform:translateY(30px)}to{clip-path:inset(0);transform:none}}
+.has-ph .jar{position:absolute;left:0;bottom:-2%;width:40%;z-index:3}
+.has-ph .jar.duo{width:66%;left:-4%}
+.hs .has-ph .jar img{width:100%;max-height:none}
+.has-ph .aura,.has-ph .orbit{position:absolute;left:-7%;bottom:-3%;width:54%}
+.k-duo .aura,.k-duo .orbit{left:-3%;width:62%}
+.has-ph .jar.ten{left:-2%;bottom:9%;width:auto;justify-items:start;text-align:left}
+.has-ph .jar.ten b{font-size:clamp(96px,12vw,170px);filter:drop-shadow(0 8px 24px rgba(40,6,22,.7))}
+.has-ph .jar.ten span{color:var(--cream);text-shadow:0 2px 12px rgba(40,6,22,.9)}
+.k-ten .aura,.k-ten .orbit{left:-10%;bottom:4%;width:50%}
+@media(max-width:900px){.hs .shot.has-ph{height:300px;min-height:0;padding:0;margin-top:16px}.ph{width:72%}.has-ph .jar{width:33%;left:2%}.has-ph .jar.duo{width:58%;left:-2%}.has-ph .aura,.has-ph .orbit{width:46%;left:-4%}.k-duo .aura,.k-duo .orbit{width:56%}.has-ph .jar.ten b{font-size:92px}.has-ph .jar.ten span{font-size:10.5px}}
+@media (prefers-reduced-motion:reduce){.hs-slide.on .ph{clip-path:none}}
 .usa{display:flex;align-items:center;gap:16px;border:1px solid transparent;background:linear-gradient(#3d0c24,#3d0c24) padding-box,var(--line) border-box;border-radius:18px;padding:16px 20px;max-width:560px}
 .usa svg{width:84px;height:auto;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.45);flex:none}
 .usa b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--cream);display:block;line-height:1.15}
@@ -1015,7 +1038,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
   <span class="hs-glow" aria-hidden="true"></span>
   <div class="wrap">
     <div class="hs-stage">
-      <div class="hs-slide on" data-tone="#D5B5D8" role="group" aria-roledescription="slide" aria-label="1 of 4">
+      <div class="hs-slide on" data-tone="#D5B5D8" role="group" aria-roledescription="slide" aria-label="1 of 5">
         <div class="copy">
           <p class="eyebrow r" style="--d:0s">Daily intimacy gummies, for her and for him</p>
           <h1 class="r" style="--d:.08s">Desire, <em>daily.</em></h1>
@@ -1026,9 +1049,9 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
           </div>
           <div class="stars r" style="--d:.38s"><span><i></i>Doses on the label</span><span><i></i>Vegan pectin gummies</span><span><i></i>30-day money back</span></div>
         </div>
-        <div class="shot"><span class="aura" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><i></i></span><div class="jar"><img src="../img/duo.webp" width="1400" height="1232" fetchpriority="high" alt="Rendering of two Saffra jars: For Her in rose chrome, For Him in steel chrome, each a square jar with a metallic lid and an iridescent planet on a clean label"></div></div>
+        <div class="shot has-ph k-duo"><div class="ph"><img src="https://images.unsplash.com/photo-1549062572-b4280938a25f?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80" srcset="https://images.unsplash.com/photo-1549062572-b4280938a25f?auto=format&amp;fit=crop&amp;w=700&amp;h=900&amp;q=80 700w, https://images.unsplash.com/photo-1549062572-b4280938a25f?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80 1100w, https://images.unsplash.com/photo-1549062572-b4280938a25f?auto=format&amp;fit=crop&amp;w=1600&amp;h=2040&amp;q=80 1600w" sizes="(max-width:900px) 70vw, 34vw" width="1100" height="1400" fetchpriority="high" alt="A smiling man and woman leaning in close, foreheads touching"></div><span class="aura" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><i></i></span><div class="jar duo"><img src="../img/duo.webp" width="1400" height="1232" fetchpriority="high" alt="Rendering of two Saffra jars: For Her in rose chrome, For Him in steel chrome, each a square jar with a metallic lid and an iridescent planet on a clean label"></div></div>
       </div>
-      <div class="hs-slide" data-tone="#ff8ccf" role="group" aria-roledescription="slide" aria-label="2 of 4">
+      <div class="hs-slide" data-tone="#ff8ccf" role="group" aria-roledescription="slide" aria-label="2 of 5">
         <div class="copy">
           <p class="eyebrow r" style="--d:0s">Saffra for her</p>
           <h2 class="h1 r" style="--d:.08s">Made for <em>her.</em></h2>
@@ -1038,9 +1061,9 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
             <a class="btn ghost" href="../science/">See what is inside</a>
           </div>
         </div>
-        <div class="shot"><span class="aura" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><i></i></span><div class="jar"><img src="../img/bottle-her.webp" width="840" height="1232" decoding="async" alt="Rendering of the Saffra For Her jar in rose chrome"></div></div>
+        <div class="shot has-ph k-one"><div class="ph"><img src="https://images.unsplash.com/photo-1612294355484-3f5a3249d65d?auto=format&amp;fit=crop&crop=faces&amp;w=1100&amp;h=1400&amp;q=80" srcset="https://images.unsplash.com/photo-1612294355484-3f5a3249d65d?auto=format&amp;fit=crop&crop=faces&amp;w=700&amp;h=900&amp;q=80 700w, https://images.unsplash.com/photo-1612294355484-3f5a3249d65d?auto=format&amp;fit=crop&crop=faces&amp;w=1100&amp;h=1400&amp;q=80 1100w, https://images.unsplash.com/photo-1612294355484-3f5a3249d65d?auto=format&amp;fit=crop&crop=faces&amp;w=1600&amp;h=2040&amp;q=80 1600w" sizes="(max-width:900px) 70vw, 34vw" width="1100" height="1400" loading="lazy" decoding="async" alt="A woman with her eyes closed, her face lit by warm sunlight"></div><span class="aura" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><i></i></span><div class="jar one"><img src="../img/bottle-her.webp" width="840" height="1232" decoding="async" alt="Rendering of the Saffra For Her jar in rose chrome"></div></div>
       </div>
-      <div class="hs-slide" data-tone="#8fd0ff" role="group" aria-roledescription="slide" aria-label="3 of 4">
+      <div class="hs-slide" data-tone="#8fd0ff" role="group" aria-roledescription="slide" aria-label="3 of 5">
         <div class="copy">
           <p class="eyebrow r" style="--d:0s">Saffra for him</p>
           <h2 class="h1 r" style="--d:.08s">Made for <em>him.</em></h2>
@@ -1050,9 +1073,9 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
             <a class="btn ghost" href="../science/">See what is inside</a>
           </div>
         </div>
-        <div class="shot"><span class="aura" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><i></i></span><div class="jar"><img src="../img/bottle-him.webp" width="840" height="1232" decoding="async" alt="Rendering of the Saffra For Him jar in steel chrome"></div></div>
+        <div class="shot has-ph k-one"><div class="ph"><img src="https://images.unsplash.com/photo-1659714962352-434900f95a91?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80" srcset="https://images.unsplash.com/photo-1659714962352-434900f95a91?auto=format&amp;fit=crop&amp;w=700&amp;h=900&amp;q=80 700w, https://images.unsplash.com/photo-1659714962352-434900f95a91?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80 1100w, https://images.unsplash.com/photo-1659714962352-434900f95a91?auto=format&amp;fit=crop&amp;w=1600&amp;h=2040&amp;q=80 1600w" sizes="(max-width:900px) 70vw, 34vw" width="1100" height="1400" loading="lazy" decoding="async" alt="A man sitting back in a chair in warm evening light"></div><span class="aura" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><i></i></span><div class="jar one"><img src="../img/bottle-him.webp" width="840" height="1232" decoding="async" alt="Rendering of the Saffra For Him jar in steel chrome"></div></div>
       </div>
-      <div class="hs-slide" data-tone="#F0A91E" role="group" aria-roledescription="slide" aria-label="4 of 4">
+      <div class="hs-slide" data-tone="#F0A91E" role="group" aria-roledescription="slide" aria-label="4 of 5">
         <div class="copy">
           <p class="eyebrow r" style="--d:0s">Giving back</p>
           <h2 class="h1 r" style="--d:.08s">Ten percent, <em>every sale.</em></h2>
@@ -1062,12 +1085,24 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
             <a class="btn ghost" href="#shop">Shop the set</a>
           </div>
         </div>
-        <div class="shot"><span class="aura" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><i></i></span><div class="jar ten" aria-hidden="true"><b>10<sup>%</sup></b><span>of every sale, given back</span></div></div>
+        <div class="shot has-ph k-ten"><div class="ph"><img src="https://images.unsplash.com/photo-1513267000941-598abe7be16f?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80" srcset="https://images.unsplash.com/photo-1513267000941-598abe7be16f?auto=format&amp;fit=crop&amp;w=700&amp;h=900&amp;q=80 700w, https://images.unsplash.com/photo-1513267000941-598abe7be16f?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80 1100w, https://images.unsplash.com/photo-1513267000941-598abe7be16f?auto=format&amp;fit=crop&amp;w=1600&amp;h=2040&amp;q=80 1600w" sizes="(max-width:900px) 70vw, 34vw" width="1100" height="1400" loading="lazy" decoding="async" alt="One hand reaching out to hold another in soft sunlight"></div><span class="aura" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><i></i></span><div class="jar ten" aria-hidden="true"><b>10<sup>%</sup></b><span>of every sale, given back</span></div></div>
+      </div>
+    <div class="hs-slide" data-tone="#ffb38a" role="group" aria-roledescription="slide" aria-label="5 of 5">
+        <div class="copy">
+          <p class="eyebrow r" style="--d:0s">The ritual</p>
+          <h2 class="h1 r" style="--d:.08s">One each, <em>every day.</em></h2>
+          <p class="lead r" style="--d:.18s">Take yours, hand over theirs. A small daily ritual that makes time for each other.</p>
+          <div class="cta r" style="--d:.28s">
+            <a class="btn" href="../quiz/">Find your formula</a>
+            <a class="btn ghost" href="../about/">Our story</a>
+          </div>
+        </div>
+        <div class="shot has-ph k-wide"><div class="ph"><img src="https://images.unsplash.com/photo-1640273296013-e4b54eaf52eb?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80" srcset="https://images.unsplash.com/photo-1640273296013-e4b54eaf52eb?auto=format&amp;fit=crop&amp;w=700&amp;h=900&amp;q=80 700w, https://images.unsplash.com/photo-1640273296013-e4b54eaf52eb?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80 1100w, https://images.unsplash.com/photo-1640273296013-e4b54eaf52eb?auto=format&amp;fit=crop&amp;w=1600&amp;h=2040&amp;q=80 1600w" sizes="(max-width:900px) 70vw, 34vw" width="1100" height="1400" loading="lazy" decoding="async" alt="A man and a woman holding hands as the sun sets"></div></div>
       </div>
     </div>
     <div class="hs-nav">
       <button type="button" class="hs-arrow" data-dir="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="hs-dots"><button type="button" class="on" aria-label="Slide 1: Desire, daily" aria-current="true"><i></i></button><button type="button" aria-label="Slide 2: Made for her"><i></i></button><button type="button" aria-label="Slide 3: Made for him"><i></i></button><button type="button" aria-label="Slide 4: Giving back"><i></i></button></div>
+      <div class="hs-dots"><button type="button" class="on" aria-label="Slide 1: Desire, daily" aria-current="true"><i></i></button><button type="button" aria-label="Slide 2: Made for her"><i></i></button><button type="button" aria-label="Slide 3: Made for him"><i></i></button><button type="button" aria-label="Slide 4: Giving back"><i></i></button><button type="button" aria-label="Slide 5: The ritual"><i></i></button></div>
       <button type="button" class="hs-arrow" data-dir="1" aria-label="Next slide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="hs-arrow hs-pause" aria-label="Pause slides" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button>
     </div>
