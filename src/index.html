@@ -2829,7 +2829,8 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     var both=A.who==='both', jars=both?{herhim:['her','him'],herher:['her','her'],himhim:['him','him']}[A.pair]:[A.form];
     var hasHim=jars.indexOf('him')>-1, hasHer=jars.indexOf('her')>-1, f=A.flags||[];
     var name=both?(A.pair==='herhim'?'Saffra for Two':'Saffra for Two, '+(A.pair==='herher'?'two jars for her':'two jars for him')):'Saffra for '+(A.form==='her'?'her':'him');
-    var price=both?(A.plan==='sub'?'$64 a month':'$78 one-time'):(A.plan==='sub'?'$36 a month':'$44 one-time');
+    /* the price on the result follows the monthly / one-time switch like every other price */
+    var ps=both?['$64 a month','$78 one-time']:['$36 a month','$44 one-time'],one=document.getElementById('t-one').getAttribute('aria-pressed')==='true',price='<span data-sub="'+ps[0]+'" data-one="'+ps[1]+'">'+ps[one?1:0]+'</span>';
     var why={desire:'Both formulas pair saffron with fenugreek at 600 mg a day, the amount studied for desire and arousal.',
       present:hasHer?'For Her includes L-theanine at 200 mg a day, studied for stress and sleep, alongside saffron for mood.':'Every jar includes saffron at 30 mg a day for a positive mood.',
       energy:hasHim?'For Him includes fenugreek at 600 mg a day, studied in men for desire and vitality, plus zinc, selenium and vitamin B12.':'Every jar includes vitamin B12 and vitamin D3 for daily energy, alongside saffron and fenugreek.',

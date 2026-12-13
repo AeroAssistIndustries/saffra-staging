@@ -76,6 +76,10 @@ async def main():
         it = await pg.evaluate("document.getElementById('bagitems').innerText")
         ok('bag: line shows the line total', '$72' in it, it[:120])
         if SHOTS: await pg.screenshot(path=SHOTS + '/bag-pair.jpg', type='jpeg', quality=75)
+        await pg.click('#bagfoot [data-setmode="one"]'); await pg.wait_for_timeout(200)
+        ok('quiz: result price follows the monthly / one-time switch', '$78 one-time' in await pg.evaluate("document.querySelector('#qbody .result').innerText"))
+        await pg.click('#bagfoot [data-setmode="sub"]'); await pg.wait_for_timeout(200)
+        ok('quiz: result price switches back', '$64 a month' in await pg.evaluate("document.querySelector('#qbody .result').innerText"))
 
         # ---------------- bag
         await pg.click('#bagfoot [data-setmode="one"]'); await pg.wait_for_timeout(200)
