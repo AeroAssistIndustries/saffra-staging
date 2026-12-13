@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slow touch: the twenty-minute exercise therapists teach | Saffra Journal</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F0A91E'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Georgia,serif' font-size='46' fill='%232A1429'%3Es%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234c112d'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Georgia,serif' font-size='46' fill='%23efe9f1'%3Es%3C/text%3E%3Crect x='20' y='53' width='24' height='2.5' rx='1.2' fill='%23D5B5D8'/%3E%3C/svg%3E">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#4c112d">
 <meta property="og:title" content="Slow touch: the twenty-minute exercise therapists teach | Saffra Journal">
@@ -18,7 +18,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Saffra">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#4c112d">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:type" content="website">
 <link rel="preload" href="../fonts/bodoni-moda-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -733,6 +732,67 @@ body.bagopen{overflow:hidden}
 .refer .gg span{font-size:13.5px;color:var(--muted)}
 @media(max-width:760px){.disc{grid-template-columns:1fr}.refer{grid-template-columns:1fr;padding:24px}}
 @media(max-width:480px){nav .btn.small{display:none}}
+/* rows that swipe on phones, waitlist bar, footer and questions layout */
+.tiles{grid-template-columns:repeat(5,1fr);gap:16px}
+.tiles .tile{padding:22px}.tiles .tile h3{font-size:22px}
+@media(max-width:1100px){.tiles{grid-template-columns:repeat(3,1fr)}.tiles .tile:first-child{grid-column:span 2}}
+@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}}
+.rowdots{display:none}
+@media(max-width:700px){
+  #site .perks,#site .disc,#site .ings,#site .docs,#site .stages,#site .tiles{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:22px;margin:0 -22px;padding:4px 22px 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+  #site .perks::-webkit-scrollbar,#site .disc::-webkit-scrollbar,#site .ings::-webkit-scrollbar,#site .docs::-webkit-scrollbar,#site .stages::-webkit-scrollbar,#site .tiles::-webkit-scrollbar{display:none}
+  #site .perks>*,#site .disc>*,#site .ings>*,#site .docs>*,#site .stages>*,#site .tiles>*{flex:0 0 78%;min-width:0;scroll-snap-align:start}
+  #site .perks>*{flex-basis:60%}#site .docs>*{flex-basis:68%}#site .tiles>*{flex-basis:72%}
+  #site .tiles .tile:first-child{grid-column:auto}
+  #site .stages .photo{aspect-ratio:4/5}
+  .rowdots{display:flex;gap:6px;justify-content:center;margin-top:4px}
+  .rowdots[hidden]{display:none}
+  .rowdots i{width:6px;height:6px;border-radius:3px;background:rgba(239,233,241,.3);transition:width .25s,background .25s}
+  .rowdots i.on{width:18px;background:#D5B5D8}
+}
+.wlbar{display:none}
+@media(max-width:900px){
+  .wlbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:17;align-items:center;gap:10px;background:rgba(61,12,36,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(213,181,216,.35);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px)) 16px;transform:translateY(110%);visibility:hidden;transition:transform .35s cubic-bezier(.16,.84,.24,1),visibility 0s .35s}
+  .wlbar.show{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.16,.84,.24,1)}
+  .wlbar div{flex:1;min-width:0}
+  .wlbar b{font-family:var(--display);font-weight:400;font-size:18px;display:block;line-height:1.1}
+  .wlbar small{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .wlbar .btn{flex:none}
+  .wlbar .x{flex:none;width:36px;height:44px;border:0;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;padding:0}
+  body.wl-on .totop{bottom:84px}
+  body.menu-open .wlbar,body.bagopen .wlbar,body.searching .wlbar{display:none}
+}
+#refer{padding-bottom:88px}
+.faqmore{border:1px solid #cdbfd1;background:#f6f1f7;border-radius:18px;padding:22px;display:grid;gap:10px;justify-items:start;margin-top:28px}
+.faqmore h3{font-size:22px}
+.faqmore p{color:#6f556b;font-size:15px}
+@media(min-width:901px){
+  .faq .wrap{grid-template-rows:auto 1fr;row-gap:0}
+  .faq .wrap>.head{grid-column:1;grid-row:1}
+  .faq #faqlist{grid-column:2;grid-row:1/3}
+  .faqmore{grid-column:1;grid-row:2;align-self:start;position:sticky;top:104px;max-width:340px;margin-top:22px}
+}
+.ftag{font-size:14px;color:var(--muted);max-width:30ch}
+@media(min-width:901px){
+  footer .wrap{grid-template-columns:minmax(220px,1fr) 2.6fr auto;grid-template-rows:auto 1fr;column-gap:48px;row-gap:14px;align-items:start;grid-template-areas:"logo links links" "tag links links" "trust trust social" "fda fda fda" "fine fine fine" "legal legal legal" "copy copy copy"}
+  footer .wrap>.logo{grid-area:logo;justify-self:start}
+  footer .ftag{grid-area:tag}
+  footer .flinks{grid-area:links;justify-content:space-between;gap:10px 28px}
+  footer .ftrust{grid-area:trust;margin:14px 0 6px;flex-wrap:nowrap}
+  footer .ftrust .usa{max-width:470px}
+  footer .social{grid-area:social;align-self:center;justify-content:flex-end}
+  footer .fda{grid-area:fda;max-width:none}
+  footer .finewrap{grid-area:fine}
+  footer .legalrow{grid-area:legal}
+  footer .copy{grid-area:copy}
+}
+.jfilter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-10px 0 28px}
+.jfilter .chip{min-height:40px}
+.jfilter span{font-size:13.5px;color:var(--muted);margin-left:6px}
+.post[hidden]{display:none}
+.pod .cover{background:linear-gradient(155deg,#f6f1f7 0%,#d5b5d8 52%,#a7c9cc 100%);color:#4c112d;border:1px solid rgba(255,255,255,.65);box-shadow:0 18px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.8)}
+body[data-view="read-mismatch"] #v-read-mismatch,body[data-view="read-datenight"] #v-read-datenight{display:block}
+@media(max-width:700px){.jfilter{flex-wrap:nowrap;overflow-x:auto;margin:-10px -22px 22px;padding:0 22px 4px;scrollbar-width:none}.jfilter::-webkit-scrollbar{display:none}.jfilter .chip{flex:none;white-space:nowrap}.jfilter span{display:none}}
 
 .thumbs{display:flex;gap:10px;margin-top:12px;justify-content:center}
 .thumbs button{width:68px;height:68px;border-radius:14px;border:2px solid transparent;background:#5a2440;padding:4px;cursor:pointer;overflow:hidden}
@@ -1452,7 +1512,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
   </div></div>
 </section>
 
-<section id="refer" style="padding-bottom:0">
+<section id="refer">
   <div class="wrap"><div class="refer">
     <div style="display:grid;gap:10px"><p class="eyebrow">Saffra Circle</p><h2 style="margin:0">Earn points. Give $10, get $10.</h2><p class="muted">One point for every dollar, $5 back for every 100 points, and $10 for you and a friend each time you refer a couple.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="../rewards/">See rewards</a><a class="btn ghost" href="../members/">Members only</a></div></div>
     <div class="gg"><div><i>1 pt</i><span>per $1 spent</span></div><div><i>$10</i><span>for you and a friend</span></div></div>
@@ -1471,7 +1531,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
       <details><summary>Who should not take it?</summary><p>Adults only. Do not use if you are pregnant or nursing. Talk to your doctor first if you take any medication or have a medical condition, including diabetes, thyroid, liver, heart or blood pressure conditions.</p></details>
       <details><summary>What does lab tested mean?</summary><p>An independent lab tests each batch for the active amounts, heavy metals, microbes and undeclared drug ingredients. You can look up the report by the lot number on your jar.</p></details>
       <details><summary>Should we both take the same one?</summary><p>No. Each of you takes your own formula. The For Two set has one jar of each.</p></details>
-      <details><summary>What does it taste like?</summary><p>Blood orange with a little honey. The gummy is pectin based, so it is soft and not sticky.</p></details>
+      <details><summary>What does it taste like?</summary><p>Blood orange with a note of honey flavor. The gummy is pectin based, so it is soft and not sticky.</p></details>
       <details><summary>Is it vegan?</summary><p>Yes. No gelatin, no artificial colors or flavors.</p></details>
       <details><summary>How long does a jar last?</summary><p>Thirty days. Each jar holds 60 gummies and the serving is two a day.</p></details>
       <details><summary>Can I take it with other supplements or medication?</summary><p>Check with your doctor or pharmacist first. Herbs can interact with medicines, including antidepressants, blood thinners and diabetes medication.</p></details>
@@ -1479,6 +1539,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
 <details><summary>Is the packaging discreet?</summary><p>Yes. Orders ship in a plain box with no product name or logo on the outside, and the sender line and your card statement show a neutral company name.</p></details>
 <details><summary>Can I cancel my subscription?</summary><p>Yes, anytime from your account, in two clicks. You can also skip a month.</p></details>
     </div>
+    <div class="faqmore"><h3>Still have a question?</h3><p>If yours is not here, send it to us and we will add the answer.</p><a class="btn dark small" href="../ask/">Ask us</a></div>
   </div>
 </section>
 
@@ -1941,7 +2002,10 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
   <section class="pdp">
     <div class="wrap">
       <div class="head"><p class="eyebrow">The Journal</p><h1 style="font-size:clamp(40px,6.4vw,72px)">Notes on staying <i style="font-style:italic;color:var(--saffron)">close.</i></h1><p class="lead muted">Short, honest reads. No miracle claims, no ten-step programs.</p></div>
+      <div class="jfilter" id="jfilter" role="group" aria-label="Filter articles by topic"><button type="button" class="chip" data-cat="" aria-pressed="true">All</button><button type="button" class="chip" data-cat="Relationships" aria-pressed="false">Relationships</button><button type="button" class="chip" data-cat="Rituals" aria-pressed="false">Rituals</button><button type="button" class="chip" data-cat="Ingredients" aria-pressed="false">Ingredients</button><button type="button" class="chip" data-cat="Know your supplement" aria-pressed="false">Know your supplement</button><span id="jcount" role="status"></span></div>
       <div class="posts">
+        <a class="post" href="../read-mismatch/"><div class="photo"><img src="https://images.unsplash.com/photo-1530227222086-4037fdd5e723?auto=format&fit=crop&w=900&q=75" alt="A man and woman walking side by side along a quiet road" loading="lazy" onerror="this.remove()"></div><small>Relationships · 3 min</small><h3>When one of you wants more</h3><p class="muted">Different levels of desire are normal. How to talk about it without it turning into a fight.</p></a>
+        <a class="post" href="../read-datenight/"><div class="photo"><img src="https://images.unsplash.com/photo-1708032679611-c73dac72ef09?auto=format&fit=crop&w=900&q=75" alt="A lit candle on a dinner table at home" loading="lazy" onerror="this.remove()"></div><small>Rituals · 2 min</small><h3>Date night at home, planned in five minutes</h3><p class="muted">One night, one job each, phones in another room. A plan small enough to happen.</p></a>
         <a class="post" href="../read-tired/"><div class="photo"><img src="https://images.unsplash.com/photo-1758522490155-b338da47f09f?auto=format&fit=crop&w=900&q=75" alt="A couple enjoying drinks by the window" loading="lazy" onerror="this.remove()"></div><small>Relationships · 3 min</small><h3>We are fine. We are just tired.</h3><p class="muted">Why desire gets crowded out in good relationships, and four small ways to make room.</p></a>
         <a class="post" href="../read-label/"><div class="photo"><img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=75" alt="Roots and spices laid out on a white table" loading="lazy" onerror="this.remove()"></div><small>Know your supplement · 2 min</small><h3>How to read a supplement label in 60 seconds</h3><p class="muted">Six checks that work on any brand, including ours.</p></a>
         <a class="post" href="../read-ritual/"><div class="photo"><img src="https://images.unsplash.com/photo-1604881991405-b273c7a4386a?auto=format&fit=crop&w=900&q=75" alt="A couple sitting at a table with cups" loading="lazy" onerror="this.remove()"></div><small>Rituals · 2 min</small><h3>The ten-minute evening</h3><p class="muted">A routine for an ordinary Tuesday that you can start tonight.</p></a>
@@ -2139,6 +2203,69 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
 
     <div class="keephead"><h2>Keep reading</h2><button type="button" class="btn ghost small" data-share>Share this article</button></div>
     <div class="keep" data-keep="read-saffron"></div>
+    <p style="margin-top:34px"><a class="btn ghost" href="../journal/">Back to the Journal</a></p>
+  </div></section>
+</main>
+
+<main id="v-read-mismatch">
+  <section class="pdp"><div class="wrap article">
+    <p class="crumb"><a href="../journal/">Journal</a> / Relationships</p>
+    <p class="eyebrow">Relationships</p>
+    <h1>When one of you wants more</h1>
+    <p class="byline">By the Saffra team. Medical review by our advisory board before launch.</p>
+    <div class="tldr"><b>The short answer</b>Different levels of desire are among the most common things couples deal with. Talk about it at a calm time, say what you miss and not what is wrong, and look for what you both enjoy before you count how often.</div>
+    <div class="photo"><img src="https://images.unsplash.com/photo-1530227222086-4037fdd5e723?auto=format&fit=crop&w=1400&q=75" alt="A man and woman walking side by side along a quiet road" loading="lazy" onerror="this.remove()"></div>
+    
+<p>In most long relationships, one of you wants sex more often than the other. Who that is can change over the years. Therapists call it desire discrepancy, and they describe it as one of the most common things couples bring to them.</p>
+<h2>It is a difference, not a fault</h2>
+<p>Neither level is the correct one. The person who wants more is not demanding, and the person who wants less is not broken. Start from there, or the conversation turns into a trial.</p>
+<h2>Pick the moment</h2>
+<p>Not in bed, and not just after one of you has been turned down. A walk or a drive works well. You are side by side, and nobody has to hold eye contact.</p>
+<h2>Say what you miss</h2>
+<p>"I miss feeling close to you" opens a conversation. "We never have sex anymore" starts a defense. Talk about what you would like more of, then ask what would make it easier for them.</p>
+<h2>Widen what counts</h2>
+<p>When intimacy means only one thing, every touch becomes a question, and the person who wants less starts to avoid touch altogether. Agree that a long kiss, or twenty minutes of <a href="../read-touch/" style="color:var(--saffron)">slow touch</a>, can be the whole event. It also helps to know that desire often arrives <a href="../read-desire/" style="color:var(--saffron)">after things begin</a>, not before.</p>
+<h2>Look for the overlap</h2>
+<p>Ask what each of you enjoys before you count how often. Most couples find more common ground than the numbers suggested.</p>
+<h2>When to get help</h2>
+<p>If the gap is causing real hurt, if desire changed suddenly, or if sex is painful, talk to your doctor or a certified sex therapist. A sudden change can have a medical cause, and it is worth checking.</p>
+<p>No gummy settles this conversation for you, ours included. The talking is the part that works.</p>
+
+    <div class="keephead"><h2>Keep reading</h2><button type="button" class="btn ghost small" data-share>Share this article</button></div>
+    <div class="keep" data-keep="read-mismatch"></div>
+    <p style="margin-top:34px"><a class="btn ghost" href="../journal/">Back to the Journal</a></p>
+  </div></section>
+</main>
+
+<main id="v-read-datenight">
+  <section class="pdp"><div class="wrap article">
+    <p class="crumb"><a href="../journal/">Journal</a> / Rituals</p>
+    <p class="eyebrow">Rituals</p>
+    <h1>Date night at home, planned in five minutes</h1>
+    <p class="byline">By the Saffra team. Medical review by our advisory board before launch.</p>
+    <div class="tldr"><b>The short answer</b>Pick the night on Sunday, give each of you one job, put the phones in another room, and keep it under two hours. Simple and regular beats special and rare.</div>
+    <div class="photo"><img src="https://images.unsplash.com/photo-1708032679611-c73dac72ef09?auto=format&fit=crop&w=1400&q=75" alt="A lit candle on a dinner table at home" loading="lazy" onerror="this.remove()"></div>
+    
+<p>Most date nights fail at the planning stage, not on the night. By the time you both have the energy to plan one, the week is gone. This version is small enough to happen.</p>
+<h2>Put it on the calendar on Sunday</h2>
+<p>Choose one evening and treat it like any other appointment. If it is not written down, something else takes the slot.</p>
+<h2>One job each</h2>
+<p>One of you picks the food. The other picks what happens after. Swap next week. Nobody has to plan the whole evening, and nobody gets to say "I don't mind."</p>
+<h2>Phones in another room</h2>
+<p>Not face down on the table. In another room. An hour without them is the difference between sitting near each other and being together.</p>
+<h2>Three evenings that need no shopping</h2>
+<ul>
+<li>Cook something neither of you has made before.</li>
+<li>Walk after dinner and ask each other one card from the <a href="../play/" style="color:var(--saffron)">question deck</a>.</li>
+<li>Spin the <a href="../play/" style="color:var(--saffron)">date night spinner</a> and do what it says.</li>
+</ul>
+<h2>Keep it short</h2>
+<p>Two hours is plenty. An evening that ends while you are still enjoying it is one you will repeat.</p>
+<h2>When it falls through</h2>
+<p>Some weeks it will. Move it to another night that week. Do not cancel it. The habit matters more than any one evening.</p>
+
+    <div class="keephead"><h2>Keep reading</h2><button type="button" class="btn ghost small" data-share>Share this article</button></div>
+    <div class="keep" data-keep="read-datenight"></div>
     <p style="margin-top:34px"><a class="btn ghost" href="../journal/">Back to the Journal</a></p>
   </div></section>
 </main>
@@ -2532,6 +2659,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
 <footer>
   <div class="wrap">
     <span class="logo" style="font-size:25px">saffra<svg aria-hidden="true"><use href="#threads"/></svg></span>
+    <p class="ftag">Daily intimacy gummies for her and for him. Two a day, with every dose on the label.</p>
     <div class="flinks">
       <div><b>Shop</b><a href="../her/">For her</a><a href="../him/">For him</a><a href="#shop">For two</a><a href="../quiz/">Find your formula</a></div>
       <div><b>Learn</b><a href="../science/">Science</a><a href="../about/">About us</a><a href="../giving/">Giving back</a><a href="../ask/">Ask us</a></div>
@@ -2557,6 +2685,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
   </div>
 </footer>
 
+<div class="wlbar" id="wlbar"><div><b>Launching 2027</b><small>Early access, launch price</small></div><a class="btn small" href="#waitlist">Join the waitlist</a><button type="button" class="x" aria-label="Hide this bar">&times;</button></div>
 <div class="buybar her"><div><b>Saffra for her</b><small><span data-sub="$36 a month" data-one="$44 one-time">$36 a month</span></small></div><button class="btn small" type="button" data-add="her">Add to bag</button></div>
 <div class="buybar him"><div><b>Saffra for him</b><small><span data-sub="$36 a month" data-one="$44 one-time">$36 a month</span></small></div><button class="btn small" type="button" data-add="him">Add to bag</button></div>
 <div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search Saffra"><div class="box">
@@ -2575,7 +2704,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
 
 <script>
 (function(){
-  var views=['her','him','science','about','quiz','privacy','terms','shipping','accessibility','journal','play','ask','read-tired','read-label','read-ritual','read-habit','read-saffron','read-desire','read-touch','creators','brand','giving','rewards','app','members','download'];
+  var views=['her','him','science','about','quiz','privacy','terms','shipping','accessibility','journal','play','ask','read-tired','read-label','read-ritual','read-habit','read-saffron','read-desire','read-touch','read-mismatch','read-datenight','creators','brand','giving','rewards','app','members','download'];
   var mb=document.getElementById('menubtn');
   function menu(open){document.body.classList.toggle('menu-open',open);mb.setAttribute('aria-expanded',open);mb.setAttribute('aria-label',open?'Close menu':'Open menu');}
   mb.addEventListener('click',function(){menu(!document.body.classList.contains('menu-open'));});
@@ -2587,7 +2716,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     if(views.indexOf(h)>-1) v=h; else { var e0=h&&document.getElementById(h), m0=e0&&e0.closest('main[id]'), id0=m0&&m0.id.replace(/^v-/,''); if(m0&&views.indexOf(id0)>-1){v=id0;inview=e0;} else v=h?'home':(PAGE||'home'); }
     document.body.setAttribute('data-view',v); menu(false);
     document.querySelectorAll('.nav nav a').forEach(function(a){ if(vname(a.getAttribute('href'))===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-    var T={"home": "Saffra | Daily Intimacy Gummies for Her and for Him", "her": "Saffra for Her | Daily Intimacy Gummies for Women", "him": "Saffra for Him | Daily Intimacy Gummies for Men", "science": "The Science Behind Saffra | Ingredients, Doses and Studies", "about": "Our Story | Saffra, Founded by a Couple", "quiz": "Find Your Formula | Saffra Quiz", "journal": "The Saffra Journal | Honest Reads on Desire and Rituals", "play": "Games for Two | Free Couples Question Deck and Date Night Spinner", "ask": "Questions, Answered | Ask the Saffra Team", "creators": "Creators | Work With Saffra", "brand": "Saffra Brand Kit | Logo, Colors and Type", "giving": "Giving Back | 10% of Every Saffra Sale Helps Survivors", "rewards": "Saffra Circle Rewards | Earn Points, Give $10, Get $10", "app": "Saffra Together | A Private Daily Ritual App for Couples", "members": "Members Only | The Saffra Inner Circle", "download": "Get the Saffra Together App | iPhone and Android", "privacy": "Privacy Policy | Saffra", "terms": "Terms of Use | Saffra", "shipping": "Shipping, Returns and Subscriptions | Saffra", "accessibility": "Accessibility | Saffra", "read-tired": "We are fine. We are just tired. | Saffra Journal", "read-label": "How to read a supplement label in 60 seconds | Saffra Journal", "read-ritual": "The ten-minute evening | Saffra Journal", "read-habit": "Morning and evening: how to make it stick | Saffra Journal", "read-saffron": "Saffron: the red thread | Saffra Journal", "read-desire": "Two kinds of desire, and why yours is normal | Saffra Journal", "read-touch": "Slow touch: the twenty-minute exercise therapists teach | Saffra Journal"};document.title=T[v]||T.home;
+    var T={"home": "Saffra | Daily Intimacy Gummies for Her and for Him", "her": "Saffra for Her | Daily Intimacy Gummies for Women", "him": "Saffra for Him | Daily Intimacy Gummies for Men", "science": "The Science Behind Saffra | Ingredients, Doses and Studies", "about": "Our Story | Saffra, Founded by a Couple", "quiz": "Find Your Formula | Saffra Quiz", "journal": "The Saffra Journal | Honest Reads on Desire and Rituals", "play": "Games for Two | Free Couples Question Deck and Date Night Spinner", "ask": "Questions, Answered | Ask the Saffra Team", "creators": "Creators | Work With Saffra", "brand": "Saffra Brand Kit | Logo, Colors and Type", "giving": "Giving Back | 10% of Every Saffra Sale Helps Survivors", "rewards": "Saffra Circle Rewards | Earn Points, Give $10, Get $10", "app": "Saffra Together | A Private Daily Ritual App for Couples", "members": "Members Only | The Saffra Inner Circle", "download": "Get the Saffra Together App | iPhone and Android", "privacy": "Privacy Policy | Saffra", "terms": "Terms of Use | Saffra", "shipping": "Shipping, Returns and Subscriptions | Saffra", "accessibility": "Accessibility | Saffra", "read-tired": "We are fine. We are just tired. | Saffra Journal", "read-label": "How to read a supplement label in 60 seconds | Saffra Journal", "read-ritual": "The ten-minute evening | Saffra Journal", "read-habit": "Morning and evening: how to make it stick | Saffra Journal", "read-saffron": "Saffron: the red thread | Saffra Journal", "read-desire": "Two kinds of desire, and why yours is normal | Saffra Journal", "read-touch": "Slow touch: the twenty-minute exercise therapists teach | Saffra Journal", "read-mismatch": "When one of you wants more | Saffra Journal", "read-datenight": "Date night at home, planned in five minutes | Saffra Journal"};document.title=T[v]||T.home;
     if(v!=='home'){window.scrollTo(0,0);var m=document.getElementById('v-'+v),h1=m&&m.querySelector('h1');if(inview){inview.scrollIntoView();}else if(h1&&routed){h1.setAttribute('tabindex','-1');h1.focus({preventScroll:true});}}
     else if(h){var el=document.getElementById(h); if(el) el.scrollIntoView();}
   }
@@ -2909,6 +3038,53 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
   document.getElementById('reelprev').addEventListener('click',function(){nudge(-1);});
   document.getElementById('reelnext').addEventListener('click',function(){nudge(1);});
   reel.addEventListener('keydown',function(e){if(e.key==='ArrowRight')nudge(1);if(e.key==='ArrowLeft')nudge(-1);});
+  /* rows that swipe on phones */
+  (function(){
+    var rows=[].slice.call(document.querySelectorAll('#site .perks,#site .disc,#site .ings,#site .docs,#site .stages,#site .tiles')),ups=[];
+    rows.forEach(function(r){
+      var dots=document.createElement('div'),sec=r.closest('section'),h=sec&&sec.querySelector('h2'),tk=false;
+      dots.className='rowdots';dots.setAttribute('aria-hidden','true');dots.hidden=true;
+      for(var i=0;i<r.children.length;i++)dots.appendChild(document.createElement('i'));
+      r.parentNode.insertBefore(dots,r.nextSibling);
+      function upd(){tk=false;var on=r.scrollWidth>r.clientWidth+4;dots.hidden=!on;
+        if(!on){r.removeAttribute('tabindex');r.removeAttribute('role');r.removeAttribute('aria-label');return;}
+        r.setAttribute('tabindex','0');r.setAttribute('role','group');r.setAttribute('aria-label',(h?h.textContent.trim()+' ':'')+'Swipe for more.');
+        var c=r.children,L=r.getBoundingClientRect().left+22,best=0,bd=1e9;
+        for(var i=0;i<c.length;i++){var d=Math.abs(c[i].getBoundingClientRect().left-L);if(d<bd){bd=d;best=i;}}
+        if(r.scrollLeft+r.clientWidth>=r.scrollWidth-4)best=c.length-1;
+        for(var k=0;k<dots.children.length;k++)dots.children[k].className=k===best?'on':'';}
+      r.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd);}},{passive:true});
+      r.addEventListener('keydown',function(e){if(e.target!==r)return;if(e.key==='ArrowRight')r.scrollBy({left:r.clientWidth*.8,behavior:'smooth'});else if(e.key==='ArrowLeft')r.scrollBy({left:-r.clientWidth*.8,behavior:'smooth'});});
+      ups.push(upd);upd();
+    });
+    function all(){ups.forEach(function(f){f();});}
+    window.addEventListener('resize',all);window.addEventListener('hashchange',function(){setTimeout(all,60);});window.addEventListener('load',all);
+  })();
+  /* journal topics */
+  (function(){
+    var bar=document.getElementById('jfilter');if(!bar)return;
+    var posts=[].slice.call(document.querySelectorAll('#v-journal .posts .post')),cnt=document.getElementById('jcount');
+    bar.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;var c=b.getAttribute('data-cat'),n=0;
+      [].forEach.call(bar.querySelectorAll('.chip'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+      posts.forEach(function(p){var t=((p.querySelector('small')||{}).textContent||''),ok=!c||t.indexOf(c)===0;p.hidden=!ok;if(ok)n++;});
+      cnt.textContent=c?n+(n===1?' article':' articles'):'';});
+  })();
+  /* waitlist bar on phones */
+  (function(){
+    var bar=document.getElementById('wlbar');if(!bar)return;
+    var ok=/^(home|science|about|journal|giving|ask|rewards|members|read-)/,off=false,tk=false;
+    try{off=sessionStorage.getItem('saffra-wlbar')==='x'||localStorage.getItem('saffra-wl')==='1';}catch(e){}
+    function upd(){tk=false;var v=document.body.getAttribute('data-view')||'home',show=!off&&ok.test(v)&&window.scrollY>640;
+      if(show){var w=document.getElementById('waitlist'),t=w&&w.offsetParent?w:document.querySelector('footer');if(t&&t.getBoundingClientRect().top<window.innerHeight-40)show=false;}
+      bar.classList.toggle('show',show);document.body.classList.toggle('wl-on',show);
+      [].forEach.call(bar.querySelectorAll('a,button'),function(x){if(show)x.removeAttribute('tabindex');else x.setAttribute('tabindex','-1');});}
+    window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd);}},{passive:true});
+    window.addEventListener('resize',upd);window.addEventListener('hashchange',function(){setTimeout(upd,60);});
+    bar.querySelector('.x').addEventListener('click',function(){off=true;try{sessionStorage.setItem('saffra-wlbar','x');}catch(e){}upd();});
+    var wf=document.getElementById('waitform');
+    if(wf)wf.addEventListener('submit',function(){var em=document.getElementById('email');if(em&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){off=true;try{localStorage.setItem('saffra-wl','1');}catch(e){}upd();}});
+    upd();
+  })();
   /* lot lookup */
   document.getElementById('lotform').addEventListener('submit',function(e){e.preventDefault();
     var v=document.getElementById('lot').value.trim(), m=document.getElementById('lotmsg');
