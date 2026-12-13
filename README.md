@@ -63,6 +63,17 @@ structured data, plus `sitemap.xml` and `robots.txt`.
 
 Edit `src/index.html`, then rebuild. Do not edit the built pages by hand.
 
+### Rebuild and check
+
+    tools/rebuild.sh                                        # rebuild every page into this folder (staging address, hidden from search)
+    python3 -m http.server 8765 &                           # preview at http://localhost:8765/
+    python3 tools/qa/crawl.py http://localhost:8765/ .      # every page, phone and desktop: links, overflow, headings, tap sizes
+    python3 tools/qa/contrast.py .                          # text contrast on every page
+    python3 tools/qa/func.py                                # feature tests (rows, waitlist bar, menu, search, quiz, bag, articles)
+
+The checks need Python with Playwright and Chrome. Pull the latest `main` before each change: more than one
+person or chat may be publishing to this site.
+
 ### Live build with working forms
 
 Add `api` to include the form script (`api/submit.php`, needs PHP hosting). It emails each waitlist
