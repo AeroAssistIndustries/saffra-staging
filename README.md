@@ -70,6 +70,11 @@ Edit `src/index.html`, then rebuild. Do not edit the built pages by hand.
     python3 tools/qa/crawl.py http://localhost:8765/ .      # every page, phone and desktop: links, overflow, headings, tap sizes
     python3 tools/qa/contrast.py .                          # text contrast on every page
     python3 tools/qa/func.py                                # feature tests (rows, waitlist bar, menu, search, quiz, bag, articles)
+    python3 tools/qa/func3.py                               # quiz, bag, reserved bag on the waitlist, search, app backup and restore, games
+    python3 tools/qa/forms_e2e.py                           # the real form handler, end to end (see the top of the file for how to start it)
+
+How the bag prices things: any two jars make a pair at the set price ($64 a month, $78 one-time), whichever
+formulas they are. The quiz, the bag and the set card all follow that one rule.
 
 The checks need Python with Playwright and Chrome. Pull the latest `main` before each change: more than one
 person or chat may be publishing to this site.

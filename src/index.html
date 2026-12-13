@@ -807,6 +807,27 @@ body[data-view^="read-"] .readbar{display:block}
 .tqa{display:grid;gap:10px;justify-items:center}
 .tqlink{font-size:14px;color:#6f556b;text-underline-offset:3px;display:inline-block;padding:12px 0}
 @media(max-width:700px){.tq{grid-template-columns:1fr;padding:24px}.tqa{grid-auto-flow:column;justify-content:start;align-items:center;gap:16px}}
+.qstep{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.quiz h2:focus{outline:none}
+.result a:not(.btn){color:inherit;text-underline-offset:3px}
+.bmode{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+.bmode button{font:inherit;font-size:13.5px;font-weight:700;color:var(--cream);background:none;border:0;border-radius:999px;padding:10px 8px;min-height:40px;cursor:pointer}
+.bmode button[aria-pressed="true"]{background:var(--silver);color:#16131a}
+.bag .it .rm{display:block;margin-top:6px;background:none;border:0;padding:6px 0;font:inherit;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bag .it .rm:hover{color:var(--cream)}
+.qty button[disabled]{opacity:.35;cursor:default}
+.bag .nudge .nb{display:flex;gap:8px;flex-wrap:wrap}
+.waitbag{font-size:14.5px;border:1px solid transparent;background:linear-gradient(#5a2440,#5a2440) padding-box,var(--line) border-box;border-radius:14px;padding:10px 16px;max-width:560px}
+.waitbag[hidden]{display:none}
+.waitbag span{font-weight:700}
+.waitbag button{font:inherit;font-size:13.5px;color:var(--saffron);background:none;border:0;padding:8px 4px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.waitnext{display:grid;gap:10px;justify-items:center}
+.waitnext[hidden]{display:none}
+.waitnext p{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.waitnext div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.srch mark{background:rgba(213,181,216,.3);color:inherit;border-radius:3px;padding:0 1px}
+.found{animation:found 2.4s ease;border-radius:8px}
+@keyframes found{0%,55%{background:rgba(213,181,216,.3);box-shadow:0 0 0 8px rgba(213,181,216,.3)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
 .jfilter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-10px 0 28px}
 .jfilter .chip{min-height:40px}
 .jfilter span{font-size:13.5px;color:var(--muted);margin-left:6px}
@@ -1263,6 +1284,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
           <span class="tag">Best value</span>
           <h3>Saffra for Two</h3>
           <p class="muted">One jar of each in a keepsake box. 60 gummies per jar, a 30-day supply each. Made to be opened together.</p>
+          <p class="muted" style="font-size:14px">Two for her, or two for him? Any two jars are the same price.</p>
         </div>
         <div class="r">
           <div class="amt"><span data-sub="$64" data-one="$78">$64</span> <small data-sub="a month" data-one="one-time">a month</small></div>
@@ -1544,7 +1566,8 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     <p class="eyebrow">Launching 2027</p>
     <h2>Make time for each other.</h2>
     <p class="muted">Join the waitlist for first access and launch pricing.</p>
-    <form id="waitform" novalidate><input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <p class="waitbag" id="waitbag" hidden>Reserving <span></span> <button type="button" id="waitbagedit">Change</button></p>
+    <form id="waitform" novalidate><input type="hidden" id="bagnote"><input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label for="email" class="sr">Email address</label>
       <label for="interest" class="sr">Which product</label>
       <select class="field" id="interest"><option value="">I am interested in...</option><option value="two">Saffra for Two</option><option value="her">Saffra for her</option><option value="him">Saffra for him</option><option value="unsure">Not sure yet</option></select>
@@ -1552,6 +1575,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
       <button class="btn" type="submit">Join the waitlist</button>
     </form>
     <p id="waitmsg" role="status"></p>
+    <div class="waitnext" id="waitnext" hidden><p>While you wait</p><div><a class="btn ghost small" href="#quiz">Find your formula</a><a class="btn ghost small" href="#play">Play a game for two</a><a class="btn ghost small" href="#app">Open the app</a></div></div>
     <p class="consent">By joining you agree to receive emails from Saffra. Unsubscribe anytime. See our <a href="#privacy">privacy policy</a>.</p>
   </div>
 </section>
@@ -2560,7 +2584,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
         <div class="ap-card"><h3>Milestones</h3><div class="ap-badges" id="ap-badges"></div></div>
         <div class="ap-card"><h3>Members only</h3><p class="muted" style="margin:0">The After Dark deck, monthly date nights, guided evenings and couple sync.</p><div class="ap-row" style="justify-content:flex-start"><a class="btn ghost small" href="#members">See what is inside</a><a class="btn ghost small" href="#rewards">Rewards</a></div></div>
         <div class="ap-card"><h3>Put it on your phone</h3><p class="muted" style="margin:0">Install Saffra Together on iPhone or Android and open it like any other app.</p><div><a class="btn" href="#download">Get the app</a></div></div>
-        <div class="ap-card"><h3>Your data</h3><p class="muted" style="margin:0">Everything here is stored only in this browser, on this device. We cannot see it.</p><div class="ap-row" style="justify-content:flex-start"><button type="button" class="btn ghost small" id="ap-export">Download my data</button><button type="button" class="ap-small" id="ap-wipe">Delete everything</button></div><span class="muted" id="ap-wiped" role="status"></span></div>
+        <div class="ap-card"><h3>Your data</h3><p class="muted" style="margin:0">Everything here is stored only in this browser, on this device. We cannot see it. Download a copy to keep it safe or to move to a new phone.</p><div class="ap-row" style="justify-content:flex-start"><button type="button" class="btn ghost small" id="ap-export">Download my data</button><button type="button" class="ap-small" id="ap-import">Restore from a file</button><button type="button" class="ap-small" id="ap-wipe">Delete everything</button><input type="file" id="ap-file" accept="application/json,.json" hidden></div><span class="muted" id="ap-wiped" role="status"></span></div>
       </div>
       </div>
     </div></div>
@@ -2773,27 +2797,32 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     {k:'flags',t:'Does any of this apply?',multi:true,o:[['preg','Pregnant, trying to conceive or nursing'],['meds','Taking prescription medication'],['legume','Peanut, chickpea or other legume allergy'],['none','None of these']]},
     {k:'plan',t:'How would you like it?',o:[['sub','Monthly','Save 18%. Skip or cancel anytime.'],['one','One-time','Try a single order first.']]}
   ];
-  var A={}, qi=0, qb=document.getElementById('qbody'), bar=document.getElementById('qbar'), back=document.getElementById('qback');
+  var A={}, qi=0, qb=document.getElementById('qbody'), bar=document.getElementById('qbar'), back=document.getElementById('qback'), qmoved=false;
   function steps(){return Q.filter(function(q){return !q.when||q.when(A);});}
   function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function qfocus(){ if(!qmoved) return; var h=qb.querySelector('h2'); if(h){h.setAttribute('tabindex','-1'); try{h.focus({preventScroll:true});}catch(e){}} }
+  function qsave(done){ try{ if(done) localStorage.setItem('saffra-quiz',JSON.stringify(A)); else localStorage.removeItem('saffra-quiz'); }catch(e){} }
   function draw(){
     var S=steps();
     if(qi>=S.length){return result();}
     var q=S[qi]; bar.style.width=(qi/S.length*100)+'%'; back.style.visibility=qi?'visible':'hidden';
-    var h='<h2>'+esc(q.t)+'</h2>'+(q.multi?'<p class="muted" style="margin-top:8px">Choose all that apply.</p>':'')+'<div class="opts">';
+    var h='<p class="qstep">Step '+(qi+1)+' of '+S.length+'</p><h2>'+esc(q.t)+'</h2>'+(q.multi?'<p class="muted" style="margin-top:8px">Choose all that apply.</p>':'')+'<div class="opts">';
     q.o.forEach(function(o){var on=q.multi?(A[q.k]||[]).indexOf(o[0])>-1:A[q.k]===o[0];
       h+='<button type="button" class="opt" data-v="'+o[0]+'" aria-pressed="'+on+'"><b>'+esc(o[1])+'</b>'+(o[2]?'<small>'+esc(o[2])+'</small>':'')+'</button>';});
     h+='</div>'+(q.multi?'<p style="margin-top:20px"><button type="button" class="btn" id="qnext">Continue</button></p>':'');
     qb.innerHTML=h;
     qb.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
       var v=b.getAttribute('data-v');
-      if(q.multi){var arr=A[q.k]||[]; if(v==='none'){arr=['none'];}else{arr=arr.filter(function(x){return x!=='none';}); var i=arr.indexOf(v); if(i>-1)arr.splice(i,1); else arr.push(v);} A[q.k]=arr; draw();}
-      else{A[q.k]=v; qi++; draw();}
+      if(q.multi){var arr=A[q.k]||[]; if(v==='none'){arr=['none'];}else{arr=arr.filter(function(x){return x!=='none';}); var i=arr.indexOf(v); if(i>-1)arr.splice(i,1); else arr.push(v);} A[q.k]=arr; draw(); var again=qb.querySelector('.opt[data-v="'+v+'"]'); if(again) again.focus();}
+      else{A[q.k]=v; qi++; qmoved=true; draw();}
     });});
-    var n=document.getElementById('qnext'); if(n) n.addEventListener('click',function(){ if(!(A.flags||[]).length) A.flags=['none']; qi++; draw(); });
+    var n=document.getElementById('qnext'); if(n) n.addEventListener('click',function(){ if(!(A.flags||[]).length) A.flags=['none']; qi++; qmoved=true; draw(); });
+    qfocus();
   }
   function result(){
-    bar.style.width='100%'; back.style.visibility='visible';
+    bar.style.width='100%'; back.style.visibility='visible'; qsave(true);
+    /* the plan picked here is the plan the bag and every price now use */
+    if(qmoved&&(A.plan==='sub'||A.plan==='one')){ var tb=document.getElementById('t-'+A.plan); if(tb) tb.click(); }
     var both=A.who==='both', jars=both?{herhim:['her','him'],herher:['her','her'],himhim:['him','him']}[A.pair]:[A.form];
     var hasHim=jars.indexOf('him')>-1, hasHer=jars.indexOf('her')>-1, f=A.flags||[];
     var name=both?(A.pair==='herhim'?'Saffra for Two':'Saffra for Two, '+(A.pair==='herher'?'two jars for her':'two jars for him')):'Saffra for '+(A.form==='her'?'her':'him');
@@ -2802,17 +2831,31 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
       present:hasHer?'For Her includes L-theanine at 200 mg a day, studied for stress and sleep, alongside saffron for mood.':'Every jar includes saffron at 30 mg a day for a positive mood.',
       energy:hasHim?'For Him includes fenugreek at 600 mg a day, studied in men for desire and vitality, plus zinc, selenium and vitamin B12.':'Every jar includes vitamin B12 and vitamin D3 for daily energy, alongside saffron and fenugreek.',
       time:'Take them together, at the same time each day. That shared minute is the point.'}[A.goal];
-    var notes='';
+    var notes='', stop=f.indexOf('preg')>-1||f.indexOf('legume')>-1;
     if(f.indexOf('preg')>-1) notes+='<p class="note"><b>Please wait.</b> Saffra is not for use while pregnant, trying to conceive or nursing.</p>';
-    if(f.indexOf('meds')>-1) notes+='<p class="note"><b>Check first.</b> Herbs can interact with medicines. Show the ingredient list to your doctor or pharmacist before you start.</p>';
     if(f.indexOf('legume')>-1) notes+='<p class="note"><b>Allergy note.</b> Saffra contains fenugreek, a legume. It is not suitable for anyone with a peanut, chickpea or other legume allergy.</p>';
-    var imgs=jars.map(function(j){return '<img src="img/bottle-'+j+'.webp" alt="Saffra for '+j+' jar" width="840" height="1232">';}).join('');
-    qb.innerHTML='<div class="result"><p class="eyebrow" style="color:var(--gold-ink)">Your match</p><h2>'+esc(name)+'</h2><div class="jars">'+imgs+'</div><p style="font-family:var(--display);font-size:30px">'+price+'</p><p class="muted">'+esc(why)+'</p>'+notes+
-      '<p class="muted">One gummy morning and evening, each. Give it four to eight weeks.<sup>*</sup></p><div style="display:flex;gap:12px;flex-wrap:wrap"><button type="button" class="btn dark" data-add="'+(both?'two':A.form)+'">Add to bag</button><a class="btn ghost" href="#waitlist" data-int="'+(both?'two':A.form)+'">Join the waitlist</a>'+
-      (both?'':'<a class="btn ghost" href="#'+A.form+'">See the details</a>')+'<button type="button" class="btn ghost" id="qagain">Start over</button></div></div>';
-    document.getElementById('qagain').addEventListener('click',function(){A={};qi=0;draw();});
+    if(f.indexOf('meds')>-1) notes+='<p class="note"><b>Check first.</b> Herbs can interact with medicines. Show the ingredient list to your doctor or pharmacist before you start.</p>';
+    if(stop){
+      /* never offer a jar to someone who has just told us it is not safe for them */
+      qb.innerHTML='<div class="result"><p class="eyebrow" style="color:var(--gold-ink)">Not right now</p><h2>Saffra is not the right fit for now.</h2>'+notes+
+        (A.who==='me'?'':'<p class="muted">If this applies to only one of you, the other can still take their own jar. See <a href="#her">Saffra for her</a> or <a href="#him">Saffra for him</a>.</p>')+
+        '<p class="muted">Everything else here is free and open to you: the games, the Saffra Together app and the Journal.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn dark" href="#play">Play together</a><a class="btn ghost" href="#journal">Read the Journal</a><button type="button" class="btn ghost" id="qagain">Start over</button></div></div>';
+    } else {
+      var imgs=jars.map(function(j){return '<img src="img/bottle-'+j+'.webp" alt="Saffra for '+j+' jar" width="840" height="1232">';}).join('');
+      qb.innerHTML='<div class="result"><p class="eyebrow" style="color:var(--gold-ink)">Your match</p><h2>'+esc(name)+'</h2><div class="jars">'+imgs+'</div><p style="font-family:var(--display);font-size:30px">'+price+'</p><p class="muted">'+esc(why)+'</p>'+notes+
+        '<p class="muted">One gummy morning and evening, each. Give it four to eight weeks.<sup>*</sup></p><div style="display:flex;gap:12px;flex-wrap:wrap"><button type="button" class="btn dark" data-add="'+jars.join(',')+'">Add to bag</button><a class="btn ghost" href="#waitlist" data-int="'+(both?'two':A.form)+'">Join the waitlist</a>'+
+        (both?'':'<a class="btn ghost" href="#'+A.form+'">See the details</a>')+'<button type="button" class="btn ghost" id="qagain">Start over</button></div></div>';
+    }
+    document.getElementById('qagain').addEventListener('click',function(){A={};qi=0;qsave(false);qmoved=true;draw();});
+    qfocus();
   }
-  back.addEventListener('click',function(){ if(qi>0){qi--; draw();} });
+  back.addEventListener('click',function(){ var n=steps().length; if(qi>n) qi=n; if(qi>0){qi--; qmoved=true; draw();} });
+  /* a finished quiz is remembered on this device */
+  try{var qs=JSON.parse(localStorage.getItem('saffra-quiz')||'null');
+    if(qs&&/^(me|partner|both)$/.test(qs.who)&&/^(desire|present|energy|time)$/.test(qs.goal)&&/^(sub|one)$/.test(qs.plan)&&(qs.who==='both'?/^(herhim|herher|himhim)$/.test(qs.pair):/^(her|him)$/.test(qs.form))){
+      A={who:qs.who,goal:qs.goal,plan:qs.plan,flags:(Array.isArray(qs.flags)?qs.flags:[]).filter(function(x){return /^(preg|meds|legume|none)$/.test(x);})};
+      if(qs.who==='both')A.pair=qs.pair;else A.form=qs.form; qi=steps().length;}
+  }catch(e){}
   draw();
 
 
@@ -2833,17 +2876,31 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     try{var b=JSON.parse(localStorage.getItem('saffra-bag')||'{}'); bag.her=Math.min(9,Math.max(0,b.her|0)); bag.him=Math.min(9,Math.max(0,b.him|0));}catch(e){}
     var items=document.getElementById('bagitems'),foot=document.getElementById('bagfoot'),cnt=document.getElementById('bagcount'),btn=document.getElementById('bagbtn');
     function mode(){return document.getElementById('t-one').getAttribute('aria-pressed')==='true'?'one':'sub';}
+    /* any two jars make a pair at the set price */
+    function sum(){var m=mode(),p=P[m],n=bag.her+bag.him,pairs=Math.floor(n/2);return {m:m,p:p,n:n,pairs:pairs,full:n*p.one,tot:pairs*p.two+(n-2*pairs)*p.one};}
+    /* a reserved bag travels with the waitlist form */
+    function note(){
+      var w=document.getElementById('waitbag'),f=document.getElementById('bagnote'),on=false,s=sum(),parts=[];if(!w||!f)return;
+      try{on=sessionStorage.getItem('saffra-resv')==='1';}catch(e){}
+      if(!on||!s.n){w.hidden=true;f.value='';return;}
+      ['her','him'].forEach(function(k){if(bag[k])parts.push(bag[k]+' x '+N[k]);});
+      var t=parts.join(', ')+', $'+s.tot+(s.m==='sub'?' a month':' one-time');
+      f.value=t;w.hidden=false;w.querySelector('span').textContent=t;
+      var it=document.getElementById('interest');if(it&&!it.value)it.value=s.n>1?'two':bag.her?'her':'him';
+    }
     function draw(){
-      var m=mode(),p=P[m],n=bag.her+bag.him,h='';
+      var s=sum(),m=s.m,p=s.p,n=s.n,h='';
       cnt.textContent=n; cnt.hidden=!n; btn.setAttribute('aria-label','Open your bag, '+n+(n===1?' item':' items'));
       try{localStorage.setItem('saffra-bag',JSON.stringify(bag));}catch(e){}
-      if(!n){items.innerHTML='<div class="empty"><p>Your bag is empty.</p><button class="btn" type="button" data-add="her">Add Saffra for her</button><button class="btn ghost" type="button" data-add="him">Add Saffra for him</button></div>';foot.innerHTML='';return;}
+      note();
+      if(!n){items.innerHTML='<div class="empty"><p>Your bag is empty.</p><button class="btn" type="button" data-add="her">Add Saffra for her</button><button class="btn ghost" type="button" data-add="him">Add Saffra for him</button><button class="btn ghost" type="button" data-add="two">Add the set for two</button></div>';foot.innerHTML='';return;}
       ['her','him'].forEach(function(k){ if(!bag[k]) return;
-        h+='<div class="it"><img src="img/bottle-'+k+'.webp" width="64" height="94" alt=""><div><b>'+N[k]+'</b><small>60 gummies, 30-day supply</small><br><span class="qty"><button type="button" data-q="'+k+'" data-d="-1" aria-label="One fewer '+N[k]+'">&minus;</button><span>'+bag[k]+'</span><button type="button" data-q="'+k+'" data-d="1" aria-label="One more '+N[k]+'">+</button></span></div><span>$'+p.one+'</span></div>';});
-      var pairs=Math.min(bag.her,bag.him),full=n*p.one,tot=pairs*p.two+(n-2*pairs)*p.one,o=bag.her?'him':'her';
-      if(!pairs) h+='<div class="nudge"><span>Taking it together? Add '+N[o]+' and the pair is $'+p.two+p.u+' instead of $'+(2*p.one)+'.</span><button class="btn small" type="button" data-add="'+o+'">Add '+N[o]+'</button></div>';
+        h+='<div class="it"><img src="img/bottle-'+k+'.webp" width="64" height="94" alt=""><div><b>'+N[k]+'</b><small>60 gummies, 30-day supply</small><br><span class="qty"><button type="button" data-q="'+k+'" data-d="-1" aria-label="One fewer '+N[k]+'">&minus;</button><span>'+bag[k]+'</span><button type="button" data-q="'+k+'" data-d="1" aria-label="One more '+N[k]+'"'+(bag[k]>=9?' disabled':'')+'>+</button></span><button type="button" class="rm" data-q="'+k+'" data-d="-9" aria-label="Remove '+N[k]+'">Remove</button></div><span>$'+(p.one*bag[k])+'</span></div>';});
+      if(n%2) h+='<div class="nudge"><span>Taking it together? Any two jars are $'+p.two+p.u+' instead of $'+(2*p.one)+'.</span><span class="nb"><button class="btn small" type="button" data-add="her">Add for her</button><button class="btn small" type="button" data-add="him">Add for him</button></span></div>';
       items.innerHTML=h;
-      foot.innerHTML='<p class="give" style="color:var(--muted)"><span>You earn '+tot+' Circle points with this order.</span></p><p class="give"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.500s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.600a4.300 4.300 0 0 1 7.500 2.700c0 5.600-7.500 10.200-7.500 10.200z"/></svg><span>$'+(tot/10).toFixed(2)+' of this order goes to help survivors.</span></p>'+(tot<full?'<p class="save">Set price applied. You save $'+(full-tot)+'.</p>':'')+'<div class="tot"><span>'+(m==='sub'?'Monthly total':'Total')+'</span><b>$'+tot+p.u+'</b></div><a class="btn" href="#waitlist" id="bagreserve" data-int="'+(pairs?'two':bag.her?'her':'him')+'">Reserve my bag</a><p class="bnote">Nothing is charged today. Checkout opens at launch.</p>';
+      foot.innerHTML='<div class="bmode" role="group" aria-label="How often"><button type="button" data-setmode="sub" aria-pressed="'+(m==='sub')+'">Monthly, save 18%</button><button type="button" data-setmode="one" aria-pressed="'+(m==='one')+'">One-time</button></div>'+
+        '<p class="give" style="color:var(--muted)"><span>You earn '+s.tot+' Circle points with this order.</span></p><p class="give"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.500s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.600a4.300 4.300 0 0 1 7.500 2.700c0 5.600-7.500 10.200-7.500 10.200z"/></svg><span>$'+(s.tot/10).toFixed(2)+' of this order goes to help survivors.</span></p>'+
+        (s.tot<s.full?'<p class="save">Set price applied. You save $'+(s.full-s.tot)+'.</p>':'')+'<div class="tot" aria-live="polite"><span>'+(m==='sub'?'Monthly total':'Total')+'</span><b>$'+s.tot+p.u+'</b></div><a class="btn" href="#waitlist" id="bagreserve" data-int="'+(s.pairs?'two':bag.her?'her':'him')+'">Reserve my bag</a><p class="bnote">Nothing is charged today. Checkout opens at launch.</p>';
     }
     function open(){last=document.activeElement;draw();document.body.classList.add('bagopen');document.getElementById('bagx').focus();}
     function close(){document.body.classList.remove('bagopen'); if(last&&last.focus) last.focus();}
@@ -2852,12 +2909,17 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     document.getElementById('shade').addEventListener('click',close);
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('bagopen'))close();});
     document.addEventListener('click',function(e){
-      var t=e.target.closest&&e.target.closest('[data-add],[data-q],#bagreserve'); if(!t) return;
-      if(t.id==='bagreserve'){document.body.classList.remove('bagopen');return;}
-      if(t.hasAttribute('data-add')){var k=t.getAttribute('data-add'); (k==='two'?['her','him']:[k]).forEach(function(x){if(bag[x]<9)bag[x]++;}); if(document.body.classList.contains('bagopen'))draw(); else open(); return;}
-      var q=t.getAttribute('data-q'); bag[q]=Math.max(0,Math.min(9,bag[q]+(+t.getAttribute('data-d')))); draw();
+      var t=e.target.closest&&e.target.closest('[data-add],[data-q],#bagreserve,#waitbagedit'); if(!t) return;
+      if(t.id==='waitbagedit'){open();return;}
+      if(t.id==='bagreserve'){try{sessionStorage.setItem('saffra-resv','1');}catch(e2){} note(); document.body.classList.remove('bagopen');return;}
+      if(t.hasAttribute('data-add')){t.getAttribute('data-add').split(',').forEach(function(k){(k==='two'?['her','him']:[k]).forEach(function(x){if(bag.hasOwnProperty(x)&&bag[x]<9)bag[x]++;});}); if(document.body.classList.contains('bagopen'))draw(); else open(); return;}
+      var q=t.getAttribute('data-q'),d=+t.getAttribute('data-d'); if(!bag.hasOwnProperty(q)) return;
+      bag[q]=Math.max(0,Math.min(9,bag[q]+d)); draw();
+      /* the row was redrawn: put the focus back where it was */
+      var again=items.querySelector('[data-q="'+q+'"][data-d="'+d+'"]:not([disabled])')||items.querySelector('[data-q="'+q+'"]')||items.querySelector('button')||document.getElementById('bagx'); if(again) again.focus();
     });
     ['t-sub','t-one'].forEach(function(i){document.getElementById(i).addEventListener('click',draw);});
+    document.addEventListener('saffra-sync',draw);
     draw();
   })();
 
@@ -2980,6 +3042,33 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     $('ap-export').addEventListener('click',function(){var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({log:get(KEY,{}),profile:get(PK,{}),ideas:get(FK,[])},null,1));a.download='saffra-together.json';document.body.appendChild(a);a.click();a.remove();});
     var armed=false;
     $('ap-wipe').addEventListener('click',function(){if(!armed){armed=true;this.textContent='Tap again to delete everything';return;}armed=false;this.textContent='Delete everything';try{[KEY,PK,FK,'saffra-tv'].forEach(function(k){localStorage.removeItem(k);});}catch(e){}$('ap-wiped').textContent='Deleted.';drawMe();});
+    /* restore from a backup file: keep only what the app itself writes */
+    function clip(v,n){return typeof v==='string'?v.slice(0,n):'';}
+    function isDay(k){return typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k);}
+    function tidy(raw){
+      if(!raw||typeof raw!=='object'||!raw.log||typeof raw.log!=='object'||Array.isArray(raw.log))return null;
+      var log={},n=0;Object.keys(raw.log).forEach(function(k){var e=raw.log[k];if(!isDay(k)||!e||typeof e!=='object'||n>=1500)return;n++;
+        var o={am:!!e.am,pm:!!e.pm,partner:!!e.partner,int:!!e.int,note:clip(e.note,500)};if(e.me)o.me=true;
+        ['mood','energy','desire','close'].forEach(function(q){var x=e[q]|0;o[q]=x>=1&&x<=5?x:0;});log[k]=o;});
+      var rp=raw.profile&&typeof raw.profile==='object'?raw.profile:{},p={me:clip(rp.me,24),partner:clip(rp.partner,24),form:/^(her|him)$/.test(rp.form)?rp.form:''};
+      if(isDay(rp.start))p.start=rp.start;if(isDay(rp.jar))p.jar=rp.jar;if(rp.skip)p.skip=1;
+      if(rp.date&&typeof rp.date==='object'&&isDay(rp.date.when))p.date={when:rp.date.when,what:clip(rp.date.what,120)};
+      if(rp.lock&&typeof rp.lock==='object'&&/^\d{1,12}$/.test(rp.lock.s)&&/^-?\d{1,12}$/.test(rp.lock.h))p.lock={s:rp.lock.s,h:rp.lock.h};
+      var ideas=Array.isArray(raw.ideas)?raw.ideas.filter(function(t){return typeof t==='string'&&t.length>0&&t.length<=200;}).slice(0,30):[];
+      return {log:log,profile:p,ideas:ideas,days:n};}
+    var pending=null;
+    $('ap-import').addEventListener('click',function(){
+      if(!pending){$('ap-file').value='';$('ap-file').click();return;}
+      var ok=put(KEY,pending.log)&&put(PK,pending.profile)&&put(FK,pending.ideas);
+      $('ap-wiped').textContent=ok?'Restored '+pending.days+(pending.days===1?' day.':' days.'):'Could not save on this device.';
+      pending=null;this.textContent='Restore from a file';lockOpen=true;try{sessionStorage.setItem('saffra-open','1');}catch(e){}drawMe();lkDraw();});
+    $('ap-file').addEventListener('change',function(){var f=this.files&&this.files[0],b=$('ap-import'),m=$('ap-wiped');pending=null;b.textContent='Restore from a file';if(!f)return;
+      if(f.size>2e6){m.textContent='That file is too large to be a Saffra backup.';return;}
+      var r=new FileReader();
+      r.onload=function(){var d=null;try{d=tidy(JSON.parse(r.result));}catch(e){}
+        if(!d){m.textContent='That file is not a Saffra backup.';return;}
+        pending=d;b.textContent='Tap again to replace what is on this phone';m.textContent='Found '+d.days+(d.days===1?' day':' days')+' of check-ins'+(d.profile.me?' for '+d.profile.me:'')+'.';};
+      r.onerror=function(){m.textContent='Could not read that file.';};r.readAsText(f);});
 
     /* extras: question of the day, date night, reminder, invite, lock */
     var QD=["What made you smile about us this week?", "When did you last feel really seen by me?", "What is one small thing I could do tomorrow that would make your day?", "Where is somewhere new you want to kiss me?", "What is your favorite way to be touched after a long day?", "What is a memory of us you replay?", "What do you want more of in our evenings?", "When do you feel most attractive?", "What is something you have been shy to ask me for?", "What was the moment you knew you wanted me?", "What would a perfect lazy Sunday with me look like?", "What is one thing we used to do that you miss?", "What song should be playing the next time we are alone?", "What is the best compliment I ever gave you?", "How do you like to be woken up?", "What part of your day do you most want to share with me?", "What is something new you want us to try this month?", "What do I do that makes you feel safe?", "What is your favorite thing I wear?", "If we had the whole night free, how would you spend it?", "What is one word for how you feel about us right now?", "Where should our next getaway be?", "What is the most romantic thing we have ever done?", "What do you wish I knew about what you like?", "When do you feel closest to me?", "What should we celebrate that we never do?", "What is a little ritual you want us to start?", "What is your favorite kind of kiss?", "What do you find sexiest about me that has nothing to do with looks?", "What would you like to hear from me more often?", "How can I make tonight easier for you?"];
@@ -2990,7 +3079,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     function extras(){var p=get(PK,{});$('ap-qd').textContent=QD[doy()%QD.length];
       var c=$('ap-datecard');if(p.date&&p.date.when>=ago(0)){var n=Math.round((parse(p.date.when)-parse(ago(0)))/864e5);c.hidden=false;$('ap-datein').textContent=n===0?'Tonight':n;$('ap-datehead').textContent=n===0?'Date night':n===1?'day until date night':'days until date night';$('ap-datewhat').textContent=p.date.what||'';$('ap-datein').style.fontSize=n===0?'24px':'';}else c.hidden=true;}
     $('ap-qshare').addEventListener('click',function(){share("Tonight's question: "+$('ap-qd').textContent,'','ap-qmsg');});
-    $('ap-invite').addEventListener('click',function(){share('Join me on Saffra Together, a private daily ritual for two.',base()+'#download','ap-invmsg');});
+    $('ap-invite').addEventListener('click',function(){share('Join me on Saffra Together, a private daily ritual for two.',document.documentElement.hasAttribute('data-pages')?new URL((PAGE?'../':'')+'download/',location.href).href:base()+'#download','ap-invmsg');});
     function dnDraw(){var p=get(PK,{});$('dn-when').min=ago(0);$('dn-when').value=p.date&&p.date.when>=ago(0)?p.date.when:'';$('dn-what').value=p.date&&p.date.when>=ago(0)?(p.date.what||''):'';}
     $('dn-use').addEventListener('click',function(){$('dn-what').value=lastIdea;});
     $('dn-save').addEventListener('click',function(){var w=$('dn-when').value;if(!w||w<ago(0)){$('dn-msg').textContent='Pick today or a later day.';return;}var p=get(PK,{});p.date={when:w,what:$('dn-what').value.trim().slice(0,120)};$('dn-msg').textContent=put(PK,p)?'Saved. It will count down on your Today screen.':'Could not save on this device.';});
@@ -3034,22 +3123,76 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
 
   /* search, keep reading, share */
   (function(){
-    var IDX=[['Product','Saffra for her','Seven ingredients for her, with L-theanine, B6 and folate','#her'],['Product','Saffra for him','Seven ingredients for him, with zinc, selenium and vitamin E','#him'],['Product','Saffra for Two','Both jars together at the set price','#shop'],
-      ['Page','The science','Every ingredient, dose and study','#science'],['Page','Our story','Founded by a couple','#about'],['Page','Find your formula','A two-minute quiz','#quiz'],['Page','Games for two','Question deck, spinner, Know me, This or that','#play'],['Page','Saffra Together app','Daily check-in, trivia, truth or dare, ideas','#app'],['Page','Get the app','Install on iPhone or Android','#download'],['Page','Rewards and referrals','Points, levels, give $10 get $10','#rewards'],['Page','Members only','After Dark deck, date nights, guided evenings','#members'],['Page','Giving back','10% of every sale helps survivors','#giving'],['Page','Ask us','Send a question to the team','#ask'],['Page','Shipping, returns and subscriptions','Free shipping, 30-day guarantee, cancel anytime, discreet plain box','#shipping'],['Page','Privacy policy','What we collect and your choices','#privacy'],['Page','Terms of use','','#terms'],['Page','Creators','Work with us','#creators'],['Page','Ingredients','Saffron, fenugreek, L-theanine, zinc, selenium, vitamins B6 B12 D3 E, folate','#ingredients']];
+    /* type, title, description, link, question number, section number, extra words, what to open on arrival */
+    var IDX=[['Product','Saffra for her','Seven ingredients for her, with L-theanine, B6 and folate','#her',null,null,'women woman price cost $36 $44'],['Product','Saffra for him','Seven ingredients for him, with zinc, selenium and vitamin E','#him',null,null,'men man price cost $36 $44'],['Product','Saffra for Two','Both jars together at the set price','#shop',null,null,'couple pair bundle set price cost $64 $78 gift box'],
+      ['Page','The science','Every ingredient, dose and study','#science',null,null,'research studies evidence doses'],['Page','Our story','Founded by a couple','#about',null,null,'about us founders'],['Page','Find your formula','A two-minute quiz','#quiz',null,null,'quiz which one questionnaire'],['Page','Games for two','Question deck, spinner, Know me, This or that','#play',null,null,'play game'],
+      ['Page','Saffra Together app','Daily check-in, trivia, truth or dare, ideas','#app'],['Page','Get the app','Install on iPhone or Android','#download',null,null,'download install phone home screen'],['Page','Rewards and referrals','Points, levels, give $10 get $10','#rewards',null,null,'loyalty circle refer friend discount'],
+      ['Page','Members only','After Dark deck, date nights, guided evenings','#members',null,null,'membership subscriber'],['Page','Giving back','10% of every sale helps survivors','#giving',null,null,'charity donate nonprofit'],['Page','Ask us','Send a question to the team','#ask',null,null,'contact help support email question'],
+      ['Page','Shipping, returns and subscriptions','Free shipping, 30-day guarantee, cancel anytime, discreet plain box','#shipping',null,null,'refund money back return delivery package billing skip pause'],['Page','Privacy policy','What we collect and your choices','#privacy',null,null,'data cookies'],['Page','Terms of use','The rules for using this site','#terms',null,null,'legal conditions'],
+      ['Page','Accessibility','How this site is built to work for everyone','#accessibility',null,null,'screen reader keyboard contrast'],['Page','Creators','Work with us','#creators',null,null,'influencer partner affiliate ambassador collab'],['Page','Brand kit','Logos, colors and fonts','#brand',null,null,'logo press media'],
+      ['Page','The Journal','Short, honest reads on desire, rituals and labels','#journal',null,null,'blog articles podcast closer listen'],['Page','Ingredients','Saffron, fenugreek, L-theanine, zinc, selenium, vitamins B6 B12 D3 E, folate','#ingredients'],
+      ['Game','Question deck','Three levels: light, deeper and closer','#play',null,null,'cards conversation questions','g:deck'],['Game','Date night spinner','An idea for tonight, at home or going out','#play',null,null,'ideas date','g:spin'],['Game','Know me','How well do you know each other? Eight rounds','#play',null,null,'quiz partner','g:know'],
+      ['Game','This or that','Ten quick rounds, both answer at once','#play',null,null,'would you rather','g:tot'],['Game','30-day ritual tracker','Mark each day you take them together','#play',null,null,'streak habit calendar days','g:days'],
+      ['App','Daily check-in','Gummies, mood, energy, desire and closeness, kept on your phone','#app',null,null,'log tracker streak diary journal','ap:today'],['App','History and trends','Your calendar, last 30 days and closeness trend','#app',null,null,'calendar stats chart','ap:history'],['App','Trivia and truth or dare','Ten questions a round, then take turns','#app',null,null,'game quiz dares','ap:play'],
+      ['App','Ideas for tonight','By how much time you have and what mood you are in','#app',null,null,'date night plan','ap:ideas'],['App','Privacy lock','A four-digit code that keeps the app closed','#app',null,null,'pin passcode code private secret','ap:me'],['App','Back up or restore your data','Download a file, or restore from one','#app',null,null,'export import backup new phone delete','ap:me']];
     document.querySelectorAll('#v-journal .post').forEach(function(p){var h=p.querySelector('h3'),d=p.querySelector('p');if(h)IDX.push(['Article',h.textContent,d?d.textContent:'',p.getAttribute('href')]);});
     document.querySelectorAll('#faqlist details').forEach(function(d,i){var q=d.querySelector('summary'),a=d.querySelector('p');if(q)IDX.push(['Answer',q.textContent,a?a.textContent:'','#questions',i]);});
-    var box=document.getElementById('srch'),q=document.getElementById('srchq'),res=document.getElementById('srchres'),hint=document.getElementById('srchhint'),last=null;
+    /* every section heading on every page, so a search can land on the exact spot */
+    var NAMES={home:'Home',her:'Saffra for her',him:'Saffra for him',science:'The science',about:'Our story',shipping:'Shipping and returns',privacy:'Privacy policy',terms:'Terms of use',accessibility:'Accessibility',ask:'Ask us',creators:'Creators',giving:'Giving back',rewards:'Rewards',members:'Members only',download:'Get the app',journal:'The Journal',play:'Games for two'};
+    views.forEach(function(v){if(v.indexOf('read-')===0)NAMES[v]='Article';});
+    var SEC=[],have={};IDX.forEach(function(x){have[x[1].toLowerCase()]=1;});
+    Object.keys(NAMES).forEach(function(v){var m=document.getElementById(v==='home'?'site':'v-'+v);if(!m)return;
+      [].forEach.call(m.querySelectorAll('h2,h3,summary'),function(h){
+        if(h.closest('.post,.keep,.keephead,#qbody,#faqlist,.sr,.hs,.deckcard,.tq,.faqmore,[hidden]'))return;
+        var t=h.textContent.replace(/\s+/g,' ').trim(),k=t.toLowerCase();if(t.length<4||t.length>90||have[k])return;have[k]=1;
+        var n=h.tagName==='SUMMARY'?h.parentNode.querySelector('p'):h.nextElementSibling,d='';
+        if(n&&/^(P|UL|OL)$/.test(n.tagName))d=n.textContent.replace(/\s+/g,' ').trim();
+        SEC.push(h);IDX.push([NAMES[v],t,d,'#'+v,null,SEC.length-1]);});});
+    var box=document.getElementById('srch'),q=document.getElementById('srchq'),res=document.getElementById('srchres'),hint=document.getElementById('srchhint'),last=null,words=[];
     function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-    function draw(){var t=q.value.trim().toLowerCase(),out=[];
-      if(!t){out=IDX.slice(0,3).concat(IDX.filter(function(x){return x[3]==='#app'||x[3]==='#rewards'||x[3]==='#giving';}));hint.textContent='Popular';}
-      else{var w=t.split(/\s+/);IDX.forEach(function(x){var a=x[1].toLowerCase(),b=(x[2]||'').toLowerCase(),sc=0,ok=w.every(function(k){var ia=a.indexOf(k)>-1,ib=b.indexOf(k)>-1;if(ia)sc+=3;else if(ib)sc+=1;return ia||ib;});if(ok)out.push([sc,x]);});out.sort(function(m,n){return n[0]-m[0];});out=out.slice(0,8).map(function(o){return o[1];});hint.textContent=out.length?out.length+(out.length===1?' result':' results'):'Nothing found. Try another word, or ask us.';}
-      res.innerHTML=out.map(function(x){var s2=x[2]||'';if(s2.length>110)s2=s2.slice(0,108)+'...';return '<li><a href="'+x[3]+'"'+(x[4]!=null?' data-faq="'+x[4]+'"':'')+'><small>'+x[0]+'</small><b>'+esc(x[1])+'</b>'+(s2?'<span>'+esc(s2)+'</span>':'')+'</a></li>';}).join('');}
+    function nz(t){return ' '+String(t).toLowerCase().replace(/[^a-z0-9$%]+/g,' ')+' ';}
+    function mark(t){if(!words.length)return esc(t);var re=new RegExp('(^|[^A-Za-z0-9])('+words.map(function(w){return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|')+')','gi'),out='',i=0,m;
+      while((m=re.exec(t))){var st=m.index+m[1].length;out+=esc(t.slice(i,st))+'<mark>'+esc(m[2])+'</mark>';i=st+m[2].length;if(re.lastIndex<=m.index)re.lastIndex=m.index+1;}
+      return out+esc(t.slice(i));}
+    function cut(d){if(d.length<=118)return d;var lo=d.toLowerCase(),at=-1;words.forEach(function(w){var i=lo.indexOf(w);if(i>-1&&(at<0||i<at))at=i;});var a=at>70?d.indexOf(' ',at-50)+1:0;return (a?'...':'')+d.slice(a,a+112).replace(/\s+\S*$/,'')+'...';}
+    function draw(){var t=q.value.trim().toLowerCase(),out=[];words=[];
+      if(!t){out=IDX.slice(0,3).concat(IDX.filter(function(x){return (x[3]==='#app'&&!x[7])||x[3]==='#rewards'||x[3]==='#giving';}));hint.textContent='Popular';}
+      else{var tn=nz(t);words=tn.trim().split(' ').map(function(k){return k.length>3?k.replace(/(ies|es|s)$/,''):k;}).filter(function(k){return k;});
+        /* words match from the start of a word, so "lab" finds "lab tested" and not "collab" */
+        IDX.forEach(function(x){if(!x.n)x.n=[nz(x[1]),nz(x[2]||''),nz(x[6]||'')];var a=x.n[0],b=x.n[1],c=x.n[2],sc=0,ok=words.length&&words.every(function(k){k=' '+k;var ia=a.indexOf(k)>-1,ic=c.indexOf(k)>-1,ib=b.indexOf(k)>-1;if(ia)sc+=4;else if(ic)sc+=3;else if(ib)sc+=1;return ia||ib||ic;});
+          if(!ok)return;if(x[5]==null)sc+=2;if(a.indexOf(tn.replace(/ $/,''))===0)sc+=2;out.push([sc,x]);});
+        out.sort(function(m,n){return n[0]-m[0];});out=out.slice(0,10).map(function(o){return o[1];});
+        hint.textContent=out.length?out.length+(out.length===1?' result':' results'):'Nothing found for "'+q.value.trim().slice(0,40)+'".';}
+      res.innerHTML=out.length||!t?out.map(function(x){var s2=cut(x[2]||'');return '<li><a href="'+x[3]+'"'+(x[4]!=null?' data-faq="'+x[4]+'"':'')+(x[5]!=null?' data-sec="'+x[5]+'"':'')+(x[7]?' data-act="'+x[7]+'"':'')+'><small>'+esc(x[0])+'</small><b>'+mark(x[1])+'</b>'+(s2?'<span>'+mark(s2)+'</span>':'')+'</a></li>';}).join('')
+        :'<li><a href="#ask" data-ask="1"><small>Ask us</small><b>Send us your question</b><span>If the answer is not on the site yet, we will add it.</span></a></li>';}
     function open(){last=document.activeElement;document.body.classList.add('searching');q.value='';draw();q.focus();}
     function close(){document.body.classList.remove('searching');if(last&&last.focus)last.focus();}
+    /* open a game or an app tab, then show the exact heading */
+    function land(st){
+      if(st.act){var p=st.act.split(':'),b=p[0]==='g'?document.getElementById('g-'+p[1]):document.querySelector('[data-ap="'+p[1]+'"]');if(b)b.click();}
+      var el=st.i>-1?SEC[st.i]:null;if(!el)return;if(el.tagName==='SUMMARY')el.parentNode.open=true;
+      el.scrollIntoView({block:'center',behavior:'instant'});el.classList.add('found');setTimeout(function(){el.classList.remove('found');},2400);}
+    function go(v,act,i){var st={v:v,act:act||'',i:i==null?-1:+i},here=PAGE||'home';
+      if(document.documentElement.hasAttribute('data-pages')&&v!==here){try{sessionStorage.setItem('saffra-go',JSON.stringify(st));}catch(e){}location.href=(PAGE?'../':'')+(v==='home'?'':v+'/');return;}
+      if((document.body.getAttribute('data-view')||'home')!==v)location.hash='#'+v;
+      setTimeout(function(){land(st);},140);}
     document.getElementById('srchbtn').addEventListener('click',open);document.getElementById('srchx').addEventListener('click',close);
-    box.addEventListener('click',function(e){if(e.target===box){close();return;}var a=e.target.closest('a');if(!a)return;document.body.classList.remove('searching');var sv=vname(a.getAttribute('href'));if(document.documentElement.hasAttribute('data-pages')&&views.indexOf(sv)>-1&&a.getAttribute('href').charAt(0)==='#'){e.preventDefault();location.href=(PAGE?'../':'')+sv+'/';return;}var f=a.getAttribute('data-faq');if(f!=null){setTimeout(function(){var d=document.querySelectorAll('#faqlist details')[+f];if(d){d.open=true;d.scrollIntoView({block:'center'});}},350);}});
+    box.addEventListener('click',function(e){if(e.target===box){close();return;}var a=e.target.closest('a');if(!a)return;document.body.classList.remove('searching');
+      var sv=vname(a.getAttribute('href')),sec=a.getAttribute('data-sec'),act=a.getAttribute('data-act');
+      if(a.hasAttribute('data-ask')){var aw=q.value.trim().slice(0,200),ta=document.getElementById('askq');if(ta&&!ta.value)ta.value=aw;try{sessionStorage.setItem('saffra-askq',aw);}catch(e2){}}
+      if(sec!=null||act){e.preventDefault();go(sv,act,sec);return;}
+      if(document.documentElement.hasAttribute('data-pages')&&views.indexOf(sv)>-1&&a.getAttribute('href').charAt(0)==='#'){e.preventDefault();location.href=(PAGE?'../':'')+sv+'/';return;}
+      var f=a.getAttribute('data-faq');if(f!=null){setTimeout(function(){var d=document.querySelectorAll('#faqlist details')[+f];if(d){d.hidden=false;d.open=true;d.scrollIntoView({block:'center'});}},350);}});
+    box.addEventListener('keydown',function(e){var ls=[].slice.call(res.querySelectorAll('a')),i=ls.indexOf(document.activeElement);
+      if(e.key==='ArrowDown'){e.preventDefault();(ls[i+1]||ls[0]||q).focus();}
+      else if(e.key==='ArrowUp'){e.preventDefault();(i>0?ls[i-1]:q).focus();}
+      else if(e.key==='Enter'&&document.activeElement===q&&ls[0]){e.preventDefault();ls[0].click();}
+      else if(e.key==='Tab'){var x=document.getElementById('srchx'),first=q,lastEl=ls.length?ls[ls.length-1]:x;
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault();lastEl.focus();}else if(!e.shiftKey&&document.activeElement===lastEl){e.preventDefault();first.focus();}}});
+    try{var aq=sessionStorage.getItem('saffra-askq');if(aq!=null){sessionStorage.removeItem('saffra-askq');var at=document.getElementById('askq');if(at&&PAGE==='ask'&&!at.value)at.value=aq;}}catch(e){}
     q.addEventListener('input',draw);
     document.addEventListener('keydown',function(e){var typing=/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||''));if(e.key==='Escape'&&document.body.classList.contains('searching'))close();else if(e.key==='/'&&!typing&&!document.body.classList.contains('searching')){e.preventDefault();open();}});
+    try{var gs=JSON.parse(sessionStorage.getItem('saffra-go')||'null');if(gs){sessionStorage.removeItem('saffra-go');if(gs.v===(PAGE||'home'))setTimeout(function(){land(gs);},80);}}catch(e){}
     var posts=[].slice.call(document.querySelectorAll('#v-journal .post'));
     document.querySelectorAll('[data-keep]').forEach(function(k){var me='#'+k.getAttribute('data-keep'),i=posts.findIndex(function(p){return '#'+vname(p.getAttribute('href'))===me;}),n=posts.length;if(i<0||n<3)return;[posts[(i+1)%n],posts[(i+2)%n]].forEach(function(p){k.appendChild(p.cloneNode(true));});});
     document.addEventListener('click',function(e){var b=e.target.closest('[data-share]');if(!b)return;var h=b.closest('main').querySelector('h1'),u=location.href,t=h?h.textContent:'Saffra';
@@ -3149,9 +3292,9 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
   var G=['deck','spin','know','tot','days'];
   G.forEach(function(g){document.getElementById('g-'+g).addEventListener('click',function(){G.forEach(function(x){document.getElementById('g-'+x).setAttribute('aria-selected',x===g);document.getElementById('game-'+x).hidden=x!==g;});});});
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-  var DECK={light:['What is a small thing I do that makes your day better?','What song takes you straight back to when we met?','What is your favorite meal we have ever shared?','If we had a free Saturday with no plans, how would you spend it with me?','What is something silly we do that you hope never changes?','Which trip of ours would you repeat tomorrow?','What did you think the first time you saw me?','What is a habit of mine you secretly find charming?','What should we do more of this year?','What is the best gift I ever gave you?'],
-    deeper:['When do you feel most appreciated by me?','What is something you have been wanting to tell me but have not found the moment for?','What is one thing I could do this week that would make you feel cared for?','When did you last feel really proud of us?','What are you carrying right now that I could help with?','What is a dream you have put on hold?','What did you need more of as a child that you still need now?','What is one worry about us you would like me to understand?','When do you feel most like yourself around me?','What does a really good day together look like to you?'],
-    closer:['When do you feel most wanted by me?','What is a moment between us that you replay in your mind?','What kind of touch makes you feel closest to me?','What helps you switch off from the day and be here with me?','What would make our evenings feel more like ours?','What is something new you would like us to try together?','When do you find me most attractive?','What do you miss from when we first got together?','How can I tell when you want to be close, and how can I make it easier to say?','What is one thing that always brings you back to me?']};
+  var DECK={light:['What is a small thing I do that makes your day better?','What song takes you straight back to when we met?','What is your favorite meal we have ever shared?','If we had a free Saturday with no plans, how would you spend it with me?','What is something silly we do that you hope never changes?','Which trip of ours would you repeat tomorrow?','What did you think the first time you saw me?','What is a habit of mine you secretly find charming?','What should we do more of this year?','What is the best gift I ever gave you?','What is the funniest thing that has ever happened to us?','Which date of ours was your favorite?','What food reminds you of me?','What do you remember most about our first trip together?','What is a small tradition of ours you love?'],
+    deeper:['When do you feel most appreciated by me?','What is something you have been wanting to tell me but have not found the moment for?','What is one thing I could do this week that would make you feel cared for?','When did you last feel really proud of us?','What are you carrying right now that I could help with?','What is a dream you have put on hold?','What did you need more of as a child that you still need now?','What is one worry about us you would like me to understand?','When do you feel most like yourself around me?','What does a really good day together look like to you?','What is something I do that makes you feel understood?','What have you learned about yourself since we got together?','What is one thing you wish we talked about more?','When have I surprised you in a good way?','What would you like our life to look like in five years?'],
+    closer:['When do you feel most wanted by me?','What is a moment between us that you replay in your mind?','What kind of touch makes you feel closest to me?','What helps you switch off from the day and be here with me?','What would make our evenings feel more like ours?','What is something new you would like us to try together?','When do you find me most attractive?','What do you miss from when we first got together?','How can I tell when you want to be close, and how can I make it easier to say?','What is one thing that always brings you back to me?','What is your favorite way for me to show that I want you?','What sets the mood for you more than anything else?','Where do you most like to be kissed?','What is a memory of us that still gives you butterflies?','What would you like more of when it is just the two of us?']};
   var lv='light', pile=[], seen=0;
   function deal(){ if(!pile.length){pile=shuffle(DECK[lv]);seen=0;} var q=pile.pop(); seen++; document.getElementById('deckq').textContent=q; document.getElementById('decklv').textContent=lv.charAt(0).toUpperCase()+lv.slice(1); document.getElementById('deckn').textContent='Card '+seen+' of '+DECK[lv].length; }
   document.querySelectorAll('[data-lv]').forEach(function(b){b.addEventListener('click',function(){lv=b.getAttribute('data-lv');pile=[];document.querySelectorAll('[data-lv]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});deal();});});
@@ -3165,7 +3308,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
   document.querySelectorAll('[data-where]').forEach(function(b){b.addEventListener('click',function(){where=b.getAttribute('data-where');press('[data-where]','data-where',where);});});
   document.querySelectorAll('[data-len]').forEach(function(b){b.addEventListener('click',function(){len=b.getAttribute('data-len');press('[data-len]','data-len',len);});});
   document.getElementById('spinbtn').addEventListener('click',function(){var list=IDEAS[where][len],q;do{q=list[Math.floor(Math.random()*list.length)];}while(q===lastIdea&&list.length>1);lastIdea=q;document.getElementById('spinq').textContent=q;document.getElementById('spinn').textContent=(where==='home'?'At home':'Going out')+' · '+(len==='short'?'30 minutes':'A whole evening');this.textContent='Spin again';});
-  var KQ=["What is your partner's comfort food?","What would your partner order at a coffee shop?","What is your partner's dream holiday?","What song does your partner sing in the car?","What is the first thing your partner does in the morning?","What small thing annoys your partner most?","What is your partner most proud of?","How does your partner like to be cheered up?"];
+  var KQ=["What is your partner's comfort food?","What would your partner order at a coffee shop?","What is your partner's dream holiday?","What song does your partner sing in the car?","What is the first thing your partner does in the morning?","What small thing annoys your partner most?","What is your partner most proud of?","How does your partner like to be cheered up?","What is your partner's favorite way to spend a free evening?","What was your partner's first job?","Which snack does your partner reach for first?","Which chore does your partner dislike most?","Which film can your partner watch again and again?","What is your partner's favorite season?","What is your partner's usual drink order?","What does your partner do first when they get home?","What is your partner's hidden talent?","What is the best compliment your partner has ever had?","What would your partner pick for a last-minute weekend away?","What is your partner's favorite thing you cook?"];
   var kq=[],ki=0,ks=[0,0];
   function kdraw(){var done=ki>=8; document.getElementById('kbtns').hidden=false;
     if(done){var m=ks[0]===ks[1]?'A tie. You know each other equally well.':(ks[0]>ks[1]?'Player one':'Player two')+' wins this round.'; document.getElementById('kturn').textContent='Final score'; document.getElementById('kq').textContent=m+' Loser plans the next date night.'; document.getElementById('kn').textContent=''; document.getElementById('kyes').textContent='Play again'; document.getElementById('kno').hidden=true; return;}
@@ -3177,7 +3320,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
   kstart();
 
   /* this or that */
-  var TOT=['Night in or night out?','Sunrise or sunset?','Cook together or order in?','Beach or mountains?','Plan it all or see what happens?','Slow dance or silly dance?','Breakfast in bed or late dinner?','Road trip or flight?','Long walk or long bath?','Surprise or countdown?','Window seat or aisle?','Sweet or salty?'];
+  var TOT=['Night in or night out?','Sunrise or sunset?','Cook together or order in?','Beach or mountains?','Plan it all or see what happens?','Slow dance or silly dance?','Breakfast in bed or late dinner?','Road trip or flight?','Long walk or long bath?','Surprise or countdown?','Window seat or aisle?','Sweet or salty?','Early bird or night owl?','Coffee or tea?','Movie night or game night?','Text or call?','City break or cabin in the woods?','Dance floor or quiet corner?','Big party or dinner for two?','Hot weather or cold weather?','Shower or bath?','Staycation or adventure?','Handwritten note or surprise gift?','Morning kiss or goodnight kiss?','Music on or comfortable quiet?','A new recipe or an old favorite?'];
   var tq=[],ti=0,tm=0;
   function tdraw(){ if(ti>=10){var m=tm>=8?'You are very in sync.':tm>=5?'In step, with a few surprises.':'Opposites attract. Plenty to talk about.'; document.getElementById('totn').textContent='Result'; document.getElementById('totq').textContent=tm+' of 10 matched. '+m; document.getElementById('totsame').textContent='Play again'; document.getElementById('totdiff').hidden=true; return;}
     document.getElementById('totdiff').hidden=false; document.getElementById('totsame').textContent='We matched'; document.getElementById('totn').textContent='Round '+(ti+1)+' of 10'; document.getElementById('totq').textContent=tq[ti]; document.getElementById('tots').textContent='Matches: '+tm; }
@@ -3196,7 +3339,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
   document.getElementById('dreset').addEventListener('click',function(){var m=document.getElementById('dmsg');
     if(!armed){armed=true; this.textContent='Tap again to clear all 30 days'; return;}
     armed=false; this.textContent='Start a new month'; D=[]; dsave(); daysEl.querySelectorAll('.day').forEach(function(b){b.setAttribute('aria-pressed','false');}); dstats(); m.textContent='Cleared.';});
-  function sendForm(kind,form,msg,okText,stagingText){
+  function sendForm(kind,form,msg,okText,stagingText,done){
       var api=document.documentElement.getAttribute('data-api');
       if(!api){msg.textContent=stagingText;return;}
       var d=new URLSearchParams();d.append('kind',kind);
@@ -3204,7 +3347,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
       var btn=form.querySelector('button[type=submit],button:not([type])');if(btn)btn.disabled=true;msg.textContent='Sending...';
       fetch((document.documentElement.getAttribute('data-page')?'../':'')+api,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()})
         .then(function(r){return r.json().catch(function(){return {ok:false};});})
-        .then(function(j){msg.textContent=j.ok?okText:(j.message||'Something went wrong. Please try again.');if(j.ok)form.reset();})
+        .then(function(j){msg.textContent=j.ok?okText:(j.message||'Something went wrong. Please try again.');if(j.ok){form.reset();if(done)done();}})
         .catch(function(){msg.textContent='Could not reach the server. Check your connection and try again.';})
         .then(function(){if(btn)btn.disabled=false;});
     }
@@ -3217,7 +3360,9 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     e.preventDefault();
     var v = document.getElementById('email').value.trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { msg.textContent = 'Enter a valid email address, like you@email.com.'; return; }
-    sendForm('waitlist',form,msg,'You are on the list. We will email you before launch.','Staging preview: the form works, but sign-ups are not saved until it is connected to an email list.');
+    var noted=!!document.getElementById('bagnote').value;
+    sendForm('waitlist',form,msg,noted?'You are on the list, and we have noted your bag. We will email you before launch.':'You are on the list. We will email you before launch.','Staging preview: the form works, but sign-ups are not saved until it is connected to an email list.',function(){
+      var n=document.getElementById('waitnext');if(n)n.hidden=false;document.dispatchEvent(new Event('saffra-sync'));});
   });
 })();
 
