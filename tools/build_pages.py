@@ -25,6 +25,7 @@ P={ # view: (title, description)
 'privacy':("Privacy Policy | Saffra","How Saffra collects, uses and protects your information, and the choices you have."),
 'terms':("Terms of Use | Saffra","The terms that apply when you use the Saffra website, app, rewards and subscriptions."),
 'shipping':("Shipping, Returns and Subscriptions | Saffra","Free US shipping in a plain box, a 30-day money-back guarantee, and subscriptions you can skip or cancel anytime."),
+'verify':("Verify Your Jar | Saffra Authenticity Check","Check that your Saffra bottle is genuine. Scan the holographic seal on the cap, or type its code, to see the formula, lot and best-by date."),
 'accessibility':("Accessibility | Saffra","Saffra's commitment to an accessible website and how to reach us if something does not work for you."),
 }
 # articles: title and description from the page itself
@@ -86,4 +87,11 @@ if API:
     php=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'submit.php')).read() if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'submit.php')) else open('/home/claude/build/live-api/submit.php').read()
     dom=re.sub(r'^https?://(www\.)?','',BASE).strip('/').split('/')[0]
     open(OUT+'/api/submit.php','w').write(php.replace('__DOMAIN__',dom).replace('__NOTIFY_EMAIL__',os.environ.get('SAFFRA_NOTIFY','__NOTIFY_EMAIL__')))
+if API:
+    AU=os.path.join(os.path.dirname(os.path.abspath(__file__)),'auth')
+    for rel in ('verify.php','.htaccess','data/.htaccess','track/index.php'):
+        os.makedirs(os.path.dirname(OUT+'/api/'+rel),exist_ok=True); shutil.copy(AU+'/'+rel,OUT+'/api/'+rel)
+    for extra in ('secret.php','batches.json','voids.json'):   # kept outside the public repo; set SAFFRA_AUTH to the folder that holds them
+        src=os.path.join(os.environ.get('SAFFRA_AUTH',''),extra)
+        if os.environ.get('SAFFRA_AUTH') and os.path.exists(src): shutil.copy(src,OUT+'/api/'+extra)
 print('built',1+len(views),'pages ->',OUT,'public' if PUBLIC else 'hidden (noindex)')

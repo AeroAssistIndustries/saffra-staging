@@ -63,7 +63,7 @@ CSS='''
 .pdp .stage.live:not(.shot)>img{opacity:0}
 .pdp .stage.shot>.j3-canvas,.pdp .stage.shot>.j3-hint{display:none}
 .thumbs{flex-wrap:wrap}
-@media(max-width:480px){.thumbs{gap:8px}.thumbs button{width:54px;height:54px}}
+@media(max-width:480px){.gal .thumbs{gap:8px}.gal .thumbs button{width:54px;height:54px}}
 .thumbs button.t3d{color:var(--cream);font:700 13px/1 var(--body);letter-spacing:.08em;display:grid;place-items:center;gap:0}
 .thumbs button.t3d svg{width:26px;height:26px}
 '''
