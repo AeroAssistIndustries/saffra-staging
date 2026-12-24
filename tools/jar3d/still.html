@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><style>html,body{margin:0;background:transparent}#s{width:100vw;height:100vh}
+@font-face{font-family:x;src:local(x)}</style><div id=s></div>
+<script type="module">
+import {mount} from './out/jar3d.js';
+const q=Object.fromEntries(new URLSearchParams(location.search));
+const num=(k,d)=>q[k]!=null?+q[k]:d;
+window.api=await mount(document.getElementById('s'),{variant:q.v||'her',base:'tex/',tex:3200,still:true,dpr:1,duo:q.duo=='1',rot:num('rot',-.5),halo:q.halo!='0',shadow:q.shadow!='0',lift:num('lift',0),elev:num('elev',.12),zoom:num('zoom',1),moon:num('moon',0),exposure:num('exp',1.05)});
+window.api.set(num('t',0),q.duo=='1'?null:num('rot',-.5),num('lift',0));
+window.ready=true;
+</script>
