@@ -119,7 +119,7 @@ function studio(renderer){
       c+=vec3(.28,.60,.68)*pow(max(0.,cos(a+0.5)),8.)*band*1.5;
       gl_FragColor=vec4(c,1.);}`}));
   s.add(dome);
-  const box=(w,h,col,k,pos)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(col).multiplyScalar(k),side:T.DoubleSide}));
+  const box=(w,h,col,k,pos)=>{const cc=new T.Color(col).multiplyScalar(k);cc.setRGB(Math.min(1,cc.r),Math.min(1,cc.g),Math.min(1,cc.b));const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:cc,side:T.DoubleSide}));
     m.position.set(...pos);m.lookAt(0,5,0);s.add(m);return m};
   box(22,40,0xffffff,10,[-24,20,30]);     // key softbox, front left
   box(3,50,0xffffff,14,[16,12,36]);       // thin front strip
