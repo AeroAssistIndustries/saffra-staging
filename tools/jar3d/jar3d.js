@@ -28,7 +28,7 @@ function rsq(hw,r,s){ // point+normal on rounded square perimeter, s from front 
 }
 function perim(hw,r){return 8*(hw-r)+2*Math.PI*r}
 // swept rounded-square solid. prof: [[inset,y],...] bottom to top. v0,v1: y range mapped to texture v
-function prism(prof,v0,v1,bulge=0,N=240,cap=true){
+function prism(prof,v0,v1,bulge=0,N=128,cap=true){
   const ymid=(prof[0][1]+prof[prof.length-1][1])/2,yh=(prof[prof.length-1][1]-prof[0][1])/2;
   const pos=[],uv=[],idx=[];
   const P0=perim(HW,R);
@@ -94,7 +94,7 @@ async function labelMaps(base,variant,TW){
         r=lerp(r,ch[0],f);g=lerp(g,ch[1],f);b=lerp(b,ch[2],f);ir=lerp(ir,255,f);ro=lerp(ro,14,f);
       }
       if(w>0){r=lerp(r,250,w);g=lerp(g,250,w);b=lerp(b,250,w);me=lerp(me,0,w);ro=lerp(ro,120,w);ir=lerp(ir,0,w)}
-      if(a>0){r=lerp(r,A[i],a);g=lerp(g,A[i+1],a);b=lerp(b,A[i+2],a);me=lerp(me,0,a);ro=lerp(ro,105,a);ir=lerp(ir,0,a)}
+      if(a>0){r=lerp(r,A[i],a);g=lerp(g,A[i+1],a);b=lerp(b,A[i+2],a);me=lerp(me,0,a);ro=lerp(ro,175,a);ir=lerp(ir,0,a)}
       c[i]=r;c[i+1]=g;c[i+2]=b;c[i+3]=255; o[i]=ir;o[i+1]=ro;o[i+2]=me;o[i+3]=255;
     }
   }
@@ -154,7 +154,7 @@ function buildJar(maps,seal,variant){
   const foot=new T.Mesh(prism([[.34,-.16],[.3,-.12],[.3,.06]],0,1,0),dark); g.add(foot);
   const body=new T.Mesh(prism(bevel(0,H,.2),m0,H-m0,.035),new T.MeshPhysicalMaterial({
     map:maps.map,metalnessMap:maps.orm,roughnessMap:maps.orm,iridescenceMap:maps.orm,metalness:1,roughness:1,
-    iridescence:1,iridescenceIOR:1.9,iridescenceThicknessRange:[240,520],clearcoat:.8,clearcoatRoughness:.03,envMapIntensity:1.3}));
+    iridescence:1,iridescenceIOR:1.9,iridescenceThicknessRange:[240,520],clearcoat:.3,clearcoatRoughness:.05,envMapIntensity:1.3}));
   g.add(body);
   const satin=new T.MeshStandardMaterial({color:0xe9e6ee,metalness:.9,roughness:.32});
   const neck=new T.Mesh(new T.CylinderGeometry(2.6,2.6,1.4,72),satin); neck.position.y=H+.7; g.add(neck);
@@ -200,7 +200,7 @@ function halo(color,rad=6.3){
 }
 
 export async function mount(el,opt={}){
-  const o=Object.assign({variant:'her',base:'img/',tex:2048,interactive:true,auto:true,rot:-.5,halo:true,shadow:true,dpr:Math.min(2,window.devicePixelRatio||1),fov:24,duo:false,lift:0,elev:.12,zoom:1},opt);
+  const o=Object.assign({variant:'her',base:'img/',tex:2048,interactive:true,auto:true,rot:-.5,halo:true,shadow:true,dpr:Math.min(1.5,window.devicePixelRatio||1),fov:24,duo:false,lift:0,elev:.12,zoom:1},opt);
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:!!o.still,powerPreference:'high-performance'});
   renderer.setPixelRatio(o.dpr); renderer.toneMapping=T.ACESFilmicToneMapping; renderer.toneMappingExposure=o.exposure||1.12; renderer.outputColorSpace=T.SRGBColorSpace;
   el.appendChild(renderer.domElement); renderer.domElement.style.cssText='display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab';
@@ -223,12 +223,13 @@ export async function mount(el,opt={}){
     if(o.halo){hl=halo(V[o.variant].glow,5.4);hl.position.y=H+GAP+LID*.5;scene.add(hl)}
   }
   // other variant kept ready for swap in single mode
-  const state={drag:false,x:0,vel:0,target:o.rot,t:0,open:0,openT:o.lift,run:true,vis:true};
+  const state={drag:false,x:0,vel:0,target:o.rot,t:0,open:0,openT:o.lift,zoom:0,zoomT:0,run:true,vis:true};
   function size(){const w=el.clientWidth||o.w||600,h=el.clientHeight||o.h||800;renderer.setSize(w,h,false);cam.aspect=w/h;
     const tn=2*Math.tan(T.MathUtils.degToRad(o.fov/2));let d;
     if(o.still){const span=o.duo?22:12.6;d=Math.max(span/tn,(o.duo?12:12.6)/(tn*cam.aspect),16.4/tn)/o.zoom}
-    else d=Math.max(19.2/tn,14.6/(tn*cam.aspect))/o.zoom*(1+.16*state.open);
-    cam.position.set(0,cy+d*Math.sin(o.elev),d*Math.cos(o.elev)); cam.lookAt(0,cy+(o.still?.2:-.35)+state.open*(o.still?0:.9),0); cam.updateProjectionMatrix();}
+    else d=Math.max(19.2/tn,14.6/(tn*cam.aspect))/o.zoom*(1+.16*state.open)/(1+.5*state.zoom);
+    const ev=o.still?o.elev:o.elev*(1-.75*state.zoom);
+    const ty=cy+(o.still?.2:-.35-.75*state.zoom)+state.open*(o.still?0:.9); cam.position.set(0,ty+d*Math.sin(ev)-(o.still?.2:0),d*Math.cos(ev)); cam.lookAt(0,ty,0); cam.updateProjectionMatrix();}
   size();
   function frame(dt){
     state.t+=dt;
@@ -237,10 +238,12 @@ export async function mount(el,opt={}){
       rig.rotation.y+=(state.target-rig.rotation.y)*Math.min(1,dt*9);
     }
     state.open+=(state.openT-state.open)*Math.min(1,dt*5);
-    if(!o.still&&Math.abs(state.openT-state.open)>.002)size();
+    const zd=state.zoomT-state.zoom; state.zoom+=zd*Math.min(1,dt*4.5);
+    if(!o.still&&(Math.abs(state.openT-state.open)>.002||Math.abs(zd)>.002))size();
+    if(hl)hl.visible=state.zoom<.3;
     for(const n in jars){const l=jars[n].userData.lid;l.position.y=state.open*(o.still?3.6:2.3);l.rotation.y=state.open*.9}
     if(hl){hl.rotation.y=state.t*.25;const mo=hl.userData.moon;const a=state.t*.6+(o.moon||0);mo.position.set(Math.cos(a)*(o.duo?9.0:5.4),Math.sin(a)*(o.duo?9.0:5.4),0)}
-    if(o.float&&!o.duo)rig.position.y=Math.sin(state.t*1.1)*.12;
+    if(o.float&&!o.duo)rig.position.y=Math.sin(state.t*1.1)*.12*(1-state.zoom);
     renderer.render(scene,cam);
   }
   let last=0,raf=0;
@@ -249,7 +252,7 @@ export async function mount(el,opt={}){
   if(o.still){frame(0)}else{
     const c=renderer.domElement;
     if(o.interactive&&!o.duo){
-      c.addEventListener('pointerdown',e=>{state.drag=true;state.x=e.clientX;state.vel=0;c.setPointerCapture(e.pointerId);c.style.cursor='grabbing'});
+      c.addEventListener('pointerdown',e=>{state.zoomT=0;state.drag=true;state.x=e.clientX;state.vel=0;c.setPointerCapture(e.pointerId);c.style.cursor='grabbing'});
       c.addEventListener('pointermove',e=>{if(!state.drag)return;const dx=e.clientX-state.x;state.x=e.clientX;state.target+=dx*.011;state.vel=dx*.0022});
       const up=()=>{state.drag=false;c.style.cursor='grab'};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
     }
@@ -260,12 +263,12 @@ export async function mount(el,opt={}){
   }
   const api={
     renderer,scene,cam,frame,
-    face(i){const base=Math.round(rig.rotation.y/(Math.PI*2))*Math.PI*2;state.target=base-i*Math.PI/2;state.vel=0;state.hold=true;kick()},
+    face(i){const base=Math.round(rig.rotation.y/(Math.PI*2))*Math.PI*2;state.target=base-i*Math.PI/2;state.vel=0;state.hold=true;state.zoomT=1;state.openT=0;kick()},
     spin(on){state.hold=!on;o.auto=on;kick()},
-    lid(open){state.openT=open?1:0;kick()},
+    lid(open){state.openT=open?1:0;state.zoomT=0;kick()},
     turn(d){state.target+=d;state.hold=true;kick()},
     async variant(n){ if(o.duo||n===current)return; if(!jars[n]){jars[n]=buildJar(await labelMaps(o.base,n,o.tex),await sealMaps(o.base,n),n)}
-      rig.remove(jars[current]);rig.add(jars[n]);current=n; if(hl){hl.children[0].material.color.set(V[n].glow).multiplyScalar(1.6);hl.children[1].material.color.set(V[n].glow)} state.target+=Math.PI*2;kick()},
+      rig.remove(jars[current]);rig.add(jars[n]);current=n;state.zoomT=0;state.hold=false; if(hl){hl.children[0].material.color.set(V[n].glow).multiplyScalar(1.6);hl.children[1].material.color.set(V[n].glow)} state.target+=Math.PI*2;kick()},
     set(t,rot,open){state.t=t;if(rot!=null){rig.rotation.y=rot;state.target=rot}if(open!=null){state.open=open;state.openT=open}frame(0)}
   };
   return api;
