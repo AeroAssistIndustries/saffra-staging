@@ -94,7 +94,7 @@ async function labelMaps(base,variant,TW){
         r=lerp(r,ch[0],f);g=lerp(g,ch[1],f);b=lerp(b,ch[2],f);ir=lerp(ir,255,f);ro=lerp(ro,14,f);
       }
       if(w>0){r=lerp(r,250,w);g=lerp(g,250,w);b=lerp(b,250,w);me=lerp(me,0,w);ro=lerp(ro,120,w);ir=lerp(ir,0,w)}
-      if(a>0){r=lerp(r,A[i],a);g=lerp(g,A[i+1],a);b=lerp(b,A[i+2],a);me=lerp(me,0,a);ro=lerp(ro,175,a);ir=lerp(ir,0,a)}
+      if(a>0){const k=w>.5?.25:.42;r=lerp(r,A[i]*k,a);g=lerp(g,A[i+1]*k,a);b=lerp(b,A[i+2]*k,a);me=lerp(me,0,a);ro=lerp(ro,175,a);ir=lerp(ir,0,a)}
       c[i]=r;c[i+1]=g;c[i+2]=b;c[i+3]=255; o[i]=ir;o[i+1]=ro;o[i+2]=me;o[i+3]=255;
     }
   }
@@ -227,7 +227,7 @@ export async function mount(el,opt={}){
   function size(){const w=el.clientWidth||o.w||600,h=el.clientHeight||o.h||800;renderer.setSize(w,h,false);cam.aspect=w/h;
     const tn=2*Math.tan(T.MathUtils.degToRad(o.fov/2));let d;
     if(o.still){const span=o.duo?22:12.6;d=Math.max(span/tn,(o.duo?12:12.6)/(tn*cam.aspect),16.4/tn)/o.zoom}
-    else d=Math.max(19.2/tn,14.6/(tn*cam.aspect))/o.zoom*(1+.16*state.open)/(1+.5*state.zoom);
+    else d=Math.max(19.2/tn,14.6/(tn*cam.aspect))/o.zoom*(1+.16*state.open)/(1+.42*state.zoom);
     const ev=o.still?o.elev:o.elev*(1-.75*state.zoom);
     const ty=cy+(o.still?.2:-.35-.75*state.zoom)+state.open*(o.still?0:.9); cam.position.set(0,ty+d*Math.sin(ev)-(o.still?.2:0),d*Math.cos(ev)); cam.lookAt(0,ty,0); cam.updateProjectionMatrix();}
   size();
