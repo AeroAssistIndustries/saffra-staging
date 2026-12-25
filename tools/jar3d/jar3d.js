@@ -94,7 +94,7 @@ async function labelMaps(base,variant,TW){
         r=lerp(r,ch[0],f);g=lerp(g,ch[1],f);b=lerp(b,ch[2],f);ir=lerp(ir,255,f);ro=lerp(ro,14,f);
       }
       if(w>0){r=lerp(r,250,w);g=lerp(g,250,w);b=lerp(b,250,w);me=lerp(me,0,w);ro=lerp(ro,120,w);ir=lerp(ir,0,w)}
-      if(a>0){const k=w>.5?.25:.42;r=lerp(r,A[i]*k,a);g=lerp(g,A[i+1]*k,a);b=lerp(b,A[i+2]*k,a);me=lerp(me,0,a);ro=lerp(ro,175,a);ir=lerp(ir,0,a)}
+      if(a>0){const lum=A[i]*.3+A[i+1]*.59+A[i+2]*.11,k=w>.5?.25:(lum<62?.42:.8);r=lerp(r,A[i]*k,a);g=lerp(g,A[i+1]*k,a);b=lerp(b,A[i+2]*k,a);me=lerp(me,0,a);ro=lerp(ro,175,a);ir=lerp(ir,0,a)}
       c[i]=r;c[i+1]=g;c[i+2]=b;c[i+3]=255; o[i]=ir;o[i+1]=ro;o[i+2]=me;o[i+3]=255;
     }
   }
