@@ -26,6 +26,10 @@
 <meta name="description" content="Phones away, three sentences each about your day, one real question, one specific thank-you, one quiet minute. Ten minutes, most nights.">
 <link rel="canonical" href="https://aeroassistindustries.github.io/saffra-staging/read-ritual/">
 <style>
+@font-face{font-family:"Bodoni FB Georgia";src:local("Georgia");size-adjust:104.1%}
+@font-face{font-family:"Bodoni FB Noto";src:local("Noto Serif");size-adjust:95.8%}
+@font-face{font-family:"DM FB Arial";src:local("Arial");size-adjust:103.8%}
+@font-face{font-family:"DM FB Roboto";src:local("Roboto");size-adjust:104.8%}
 @font-face{font-family:"Bodoni Moda";src:url("../fonts/bodoni-moda-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Bodoni Moda";font-style:italic;src:url("../fonts/bodoni-moda-latin-wght-italic.woff2") format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"DM Sans";src:url("../fonts/dm-sans-latin-wght-normal.woff2") format("woff2");font-weight:100 1000;font-display:swap}
@@ -40,8 +44,8 @@
   --muted:#c5b9c9;
   --ink:#1E1A1D;
   --gold-ink:#4c112d;
-  --display:"Bodoni Moda","Iowan Old Style",Georgia,serif;
-  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --display:"Bodoni Moda","Bodoni FB Georgia","Bodoni FB Noto","Iowan Old Style",Georgia,serif;
+  --body:"DM Sans","DM FB Arial","DM FB Roboto","Helvetica Neue",Arial,sans-serif;
   --r:22px;
   color-scheme:dark;
 }
@@ -499,7 +503,7 @@ body[data-view="read-desire"] #v-read-desire,body[data-view="read-touch"] #v-rea
 .btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);z-index:-1;animation:sheen 4.5s ease-in-out infinite}
 .btn.ghost::after,.btn.dark::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);animation-delay:1.2s}
 .nav nav a.btn{color:#16131a}
-@keyframes sheen{0%,55%{left:-60%}85%,100%{left:130%}}
+@keyframes sheen{0%,55%{transform:translateX(0) skewX(-20deg)}85%,100%{transform:translateX(425%) skewX(-20deg)}}
 .toggle button[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--silver);color:#16131a;border-color:rgba(255,255,255,.7)}
 .gtabs button[aria-selected="true"]{background:var(--purple-metal);color:#fff;border-color:rgba(214,198,197,.7)}
 .day[aria-pressed="true"]{background:var(--purple-metal);border-color:#d6c6c5;color:#fff}
@@ -651,14 +655,14 @@ footer .copy{font-size:12.5px}
 .hs-dots{display:flex;gap:8px;align-items:center;margin:0 4px}
 .hs-dots button{width:22px;height:42px;padding:0;border:0;background:none;cursor:pointer;display:grid;align-items:center;transition:width .4s cubic-bezier(.16,.84,.24,1)}
 .hs-dots button::before{content:"";grid-area:1/1;height:4px;border-radius:4px;background:rgba(239,233,241,.28)}
-.hs-dots button i{grid-area:1/1;height:4px;border-radius:4px;width:0;background:linear-gradient(90deg,#A7C9CC,#D5B5D8)}
+.hs-dots button i{grid-area:1/1;height:4px;border-radius:4px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#A7C9CC,#D5B5D8)}
 .hs-dots button.on{width:64px}
 .hs-dots button.on i{animation:hsfill 6.5s linear forwards}
 .hs.paused .hs-dots button.on i{animation-play-state:paused}
-@keyframes hsfill{from{width:0}to{width:100%}}
+@keyframes hsfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .hs-pause{margin-left:auto}.hs-pause .pl{display:none}.hs-pause[aria-pressed=true] .pl{display:block}.hs-pause[aria-pressed=true] .pa{display:none}
 @media(max-width:900px){.hs-slide{grid-template-columns:1fr;gap:0;align-content:start}.hs .shot{min-height:0;padding:14px 0 6px}.hs .shot img{max-height:250px}.aura,.orbit{width:min(72%,270px)}.hs .stars{display:none}.hs p.lead{font-size:17px;margin-top:14px}.hs{padding-top:34px}.hs .copy{padding-bottom:4px}.hs-glow{width:90vw;right:-20%;top:40%}.jar.ten b{font-size:101px}.hs-nav{padding-bottom:20px}}
-@media (prefers-reduced-motion:reduce){.hs-slide .r,.hs-slide .jar{opacity:1}.hs-dots button.on i{width:100%}}
+@media (prefers-reduced-motion:reduce){.hs-slide .r,.hs-slide .jar{opacity:1}.hs-dots button.on i{transform:none}}
 
 /* hero slider photos */
 .hs .shot.has-ph{display:block;position:relative;height:min(64vh,560px);min-height:430px}
@@ -1166,6 +1170,8 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
 @media(min-width:900px){.hero .lines{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 34%,#000 64%);mask-image:linear-gradient(90deg,transparent 0,transparent 34%,#000 64%)}}
 @media(min-width:1400px){.formula{grid-template-columns:minmax(0,1fr) clamp(340px,28vw,480px);gap:clamp(40px,5vw,88px)}}
 @media(min-width:1100px) and (max-width:1499px){.vf>.vf-how{grid-template-columns:1fr;gap:18px}.vf-how figure{max-width:440px}}
+
+.hs.off *,.hs.off *::before,.hs.off *::after{animation-play-state:paused!important}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Saffra", "url": "https://aeroassistindustries.github.io/saffra-staging/", "logo": "https://aeroassistindustries.github.io/saffra-staging/img/icon-512.png"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How fast does it work?", "acceptedAnswer": {"@type": "Answer", "text": "Saffra is a daily supplement. The studies on its ingredients ran four to twelve weeks, so give it at least a month of daily use, one gummy in the morning and one in the evening."}}, {"@type": "Question", "name": "What is the difference between the two?", "acceptedAnswer": {"@type": "Answer", "text": "Each has seven ingredients. Both share saffron, fenugreek, vitamin B12 and vitamin D3. For Her adds L-theanine, vitamin B6 and folate. For Him adds zinc, selenium and vitamin E."}}, {"@type": "Question", "name": "Who should not take it?", "acceptedAnswer": {"@type": "Answer", "text": "Adults only. Do not use if you are pregnant or nursing. Talk to your doctor first if you take any medication or have a medical condition, including diabetes, thyroid, liver, heart or blood pressure conditions."}}, {"@type": "Question", "name": "What does lab tested mean?", "acceptedAnswer": {"@type": "Answer", "text": "An independent lab tests each batch for the active amounts, heavy metals, microbes and undeclared drug ingredients. You can look up the report by the lot number on your jar."}}, {"@type": "Question", "name": "Should we both take the same one?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each of you takes your own formula. The For Two set has one jar of each."}}, {"@type": "Question", "name": "What does it taste like?", "acceptedAnswer": {"@type": "Answer", "text": "Blood orange with a little honey. The gummy is pectin based, so it is soft and not sticky."}}, {"@type": "Question", "name": "Is it vegan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No gelatin, no artificial colors or flavors."}}, {"@type": "Question", "name": "How long does a jar last?", "acceptedAnswer": {"@type": "Answer", "text": "Thirty days. Each jar holds 60 gummies and the serving is two a day."}}, {"@type": "Question", "name": "Can I take it with other supplements or medication?", "acceptedAnswer": {"@type": "Answer", "text": "Check with your doctor or pharmacist first. Herbs can interact with medicines, including antidepressants, blood thinners and diabetes medication."}}, {"@type": "Question", "name": "Can I cancel my subscription?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, anytime from your account, in two clicks. You can also skip a month."}}]}]</script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "The ten-minute evening", "description": "Phones away, three sentences each about your day, one real question, one specific thank-you, one quiet minute. Ten minutes, most nights.", "author": {"@type": "Organization", "name": "Saffra"}, "publisher": {"@type": "Organization", "name": "Saffra"}, "mainEntityOfPage": "https://aeroassistindustries.github.io/saffra-staging/read-ritual/"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Saffra", "item": "https://aeroassistindustries.github.io/saffra-staging/"}, {"@type": "ListItem", "position": 2, "name": "The ten-minute evening", "item": "https://aeroassistindustries.github.io/saffra-staging/read-ritual/"}]}]</script>
@@ -1269,7 +1275,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
           </div>
           <div class="stars r" style="--d:.38s"><span><i></i>Doses on the label</span><span><i></i>Vegan pectin gummies</span><span><i></i>30-day money back</span></div>
         </div>
-        <div class="shot has-ph k-duo"><div class="ph"><img src="https://images.unsplash.com/photo-1549062572-b4280938a25f?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80" srcset="https://images.unsplash.com/photo-1549062572-b4280938a25f?auto=format&amp;fit=crop&amp;w=700&amp;h=900&amp;q=80 700w, https://images.unsplash.com/photo-1549062572-b4280938a25f?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80 1100w, https://images.unsplash.com/photo-1549062572-b4280938a25f?auto=format&amp;fit=crop&amp;w=1600&amp;h=2040&amp;q=80 1600w" sizes="(max-width:900px) 70vw, 34vw" width="1100" height="1400" fetchpriority="high" alt="A smiling man and woman leaning in close, foreheads touching"></div><span class="aura" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><i></i></span><div class="jar duo"><img src="../img/duo.webp" width="1930" height="1535" fetchpriority="high" alt="Two Saffra jars: For Her in lavender chrome, For Him in blue chrome, each a slim square jar with a mirror cap and a holographic planet on the label"></div></div>
+        <div class="shot has-ph k-duo"><div class="ph"><img src="https://images.unsplash.com/photo-1549062572-b4280938a25f?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80" srcset="https://images.unsplash.com/photo-1549062572-b4280938a25f?auto=format&amp;fit=crop&amp;w=700&amp;h=900&amp;q=80 700w, https://images.unsplash.com/photo-1549062572-b4280938a25f?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80 1100w, https://images.unsplash.com/photo-1549062572-b4280938a25f?auto=format&amp;fit=crop&amp;w=1600&amp;h=2040&amp;q=80 1600w" sizes="(max-width:900px) 70vw, 34vw" width="1100" height="1400" fetchpriority="high" alt="A smiling man and woman leaning in close, foreheads touching"></div><span class="aura" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><i></i></span><div class="jar duo"><img src="../img/duo.webp" srcset="../img/duo-480.webp 480w, ../img/duo-900.webp 900w, ../img/duo.webp 1930w" sizes="(max-width:900px) 60vw, 34vw" width="1930" height="1535" fetchpriority="high" alt="Two Saffra jars: For Her in lavender chrome, For Him in blue chrome, each a slim square jar with a mirror cap and a holographic planet on the label"></div></div>
       </div>
       <div class="hs-slide" data-tone="#ff8ccf" role="group" aria-roledescription="slide" aria-label="2 of 5">
         <div class="copy">
@@ -1281,7 +1287,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
             <a class="btn ghost" href="../science/">See what is inside</a>
           </div>
         </div>
-        <div class="shot has-ph k-one"><div class="ph"><img src="https://images.unsplash.com/photo-1612294355484-3f5a3249d65d?auto=format&amp;fit=crop&crop=faces&amp;w=1100&amp;h=1400&amp;q=80" srcset="https://images.unsplash.com/photo-1612294355484-3f5a3249d65d?auto=format&amp;fit=crop&crop=faces&amp;w=700&amp;h=900&amp;q=80 700w, https://images.unsplash.com/photo-1612294355484-3f5a3249d65d?auto=format&amp;fit=crop&crop=faces&amp;w=1100&amp;h=1400&amp;q=80 1100w, https://images.unsplash.com/photo-1612294355484-3f5a3249d65d?auto=format&amp;fit=crop&crop=faces&amp;w=1600&amp;h=2040&amp;q=80 1600w" sizes="(max-width:900px) 70vw, 34vw" width="1100" height="1400" loading="lazy" decoding="async" alt="A woman with her eyes closed, her face lit by warm sunlight"></div><span class="aura" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><i></i></span><div class="jar one"><img src="../img/bottle-her.webp" width="1200" height="1760" decoding="async" alt="The Saffra For Her jar in lavender chrome"></div></div>
+        <div class="shot has-ph k-one"><div class="ph"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://images.unsplash.com/photo-1612294355484-3f5a3249d65d?auto=format&amp;fit=crop&crop=faces&amp;w=1100&amp;h=1400&amp;q=80" data-srcset="https://images.unsplash.com/photo-1612294355484-3f5a3249d65d?auto=format&amp;fit=crop&crop=faces&amp;w=700&amp;h=900&amp;q=80 700w, https://images.unsplash.com/photo-1612294355484-3f5a3249d65d?auto=format&amp;fit=crop&crop=faces&amp;w=1100&amp;h=1400&amp;q=80 1100w, https://images.unsplash.com/photo-1612294355484-3f5a3249d65d?auto=format&amp;fit=crop&crop=faces&amp;w=1600&amp;h=2040&amp;q=80 1600w" sizes="(max-width:900px) 70vw, 34vw" width="1100" height="1400" loading="lazy" decoding="async" alt="A woman with her eyes closed, her face lit by warm sunlight"></div><span class="aura" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><i></i></span><div class="jar one"><img loading="lazy" decoding="async" src="../img/bottle-her.webp" srcset="../img/bottle-her-480.webp 480w, ../img/bottle-her-900.webp 900w, ../img/bottle-her.webp 1200w" sizes="(max-width:700px) 62vw, 30vw" width="1200" height="1760" decoding="async" alt="The Saffra For Her jar in lavender chrome"></div></div>
       </div>
       <div class="hs-slide" data-tone="#8fd0ff" role="group" aria-roledescription="slide" aria-label="3 of 5">
         <div class="copy">
@@ -1293,7 +1299,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
             <a class="btn ghost" href="../science/">See what is inside</a>
           </div>
         </div>
-        <div class="shot has-ph k-one"><div class="ph"><img src="https://images.unsplash.com/photo-1659714962352-434900f95a91?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80" srcset="https://images.unsplash.com/photo-1659714962352-434900f95a91?auto=format&amp;fit=crop&amp;w=700&amp;h=900&amp;q=80 700w, https://images.unsplash.com/photo-1659714962352-434900f95a91?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80 1100w, https://images.unsplash.com/photo-1659714962352-434900f95a91?auto=format&amp;fit=crop&amp;w=1600&amp;h=2040&amp;q=80 1600w" sizes="(max-width:900px) 70vw, 34vw" width="1100" height="1400" loading="lazy" decoding="async" alt="A man sitting back in a chair in warm evening light"></div><span class="aura" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><i></i></span><div class="jar one"><img src="../img/bottle-him.webp" width="1200" height="1760" decoding="async" alt="The Saffra For Him jar in blue chrome"></div></div>
+        <div class="shot has-ph k-one"><div class="ph"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://images.unsplash.com/photo-1659714962352-434900f95a91?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80" data-srcset="https://images.unsplash.com/photo-1659714962352-434900f95a91?auto=format&amp;fit=crop&amp;w=700&amp;h=900&amp;q=80 700w, https://images.unsplash.com/photo-1659714962352-434900f95a91?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80 1100w, https://images.unsplash.com/photo-1659714962352-434900f95a91?auto=format&amp;fit=crop&amp;w=1600&amp;h=2040&amp;q=80 1600w" sizes="(max-width:900px) 70vw, 34vw" width="1100" height="1400" loading="lazy" decoding="async" alt="A man sitting back in a chair in warm evening light"></div><span class="aura" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><i></i></span><div class="jar one"><img loading="lazy" decoding="async" src="../img/bottle-him.webp" srcset="../img/bottle-him-480.webp 480w, ../img/bottle-him-900.webp 900w, ../img/bottle-him.webp 1200w" sizes="(max-width:700px) 62vw, 30vw" width="1200" height="1760" decoding="async" alt="The Saffra For Him jar in blue chrome"></div></div>
       </div>
       <div class="hs-slide" data-tone="#F0A91E" role="group" aria-roledescription="slide" aria-label="4 of 5">
         <div class="copy">
@@ -1305,7 +1311,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
             <a class="btn ghost" href="#shop">Shop the set</a>
           </div>
         </div>
-        <div class="shot has-ph k-ten"><div class="ph"><img src="https://images.unsplash.com/photo-1513267000941-598abe7be16f?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80" srcset="https://images.unsplash.com/photo-1513267000941-598abe7be16f?auto=format&amp;fit=crop&amp;w=700&amp;h=900&amp;q=80 700w, https://images.unsplash.com/photo-1513267000941-598abe7be16f?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80 1100w, https://images.unsplash.com/photo-1513267000941-598abe7be16f?auto=format&amp;fit=crop&amp;w=1600&amp;h=2040&amp;q=80 1600w" sizes="(max-width:900px) 70vw, 34vw" width="1100" height="1400" loading="lazy" decoding="async" alt="One hand reaching out to hold another in soft sunlight"></div><span class="aura" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><i></i></span><div class="jar ten" aria-hidden="true"><b>10<sup>%</sup></b><span>of every sale, given back</span></div></div>
+        <div class="shot has-ph k-ten"><div class="ph"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://images.unsplash.com/photo-1513267000941-598abe7be16f?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80" data-srcset="https://images.unsplash.com/photo-1513267000941-598abe7be16f?auto=format&amp;fit=crop&amp;w=700&amp;h=900&amp;q=80 700w, https://images.unsplash.com/photo-1513267000941-598abe7be16f?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80 1100w, https://images.unsplash.com/photo-1513267000941-598abe7be16f?auto=format&amp;fit=crop&amp;w=1600&amp;h=2040&amp;q=80 1600w" sizes="(max-width:900px) 70vw, 34vw" width="1100" height="1400" loading="lazy" decoding="async" alt="One hand reaching out to hold another in soft sunlight"></div><span class="aura" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><i></i></span><div class="jar ten" aria-hidden="true"><b>10<sup>%</sup></b><span>of every sale, given back</span></div></div>
       </div>
     <div class="hs-slide" data-tone="#ffb38a" role="group" aria-roledescription="slide" aria-label="5 of 5">
         <div class="copy">
@@ -1317,7 +1323,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
             <a class="btn ghost" href="../about/">Our story</a>
           </div>
         </div>
-        <div class="shot has-ph k-wide"><div class="ph"><img src="https://images.unsplash.com/photo-1640273296013-e4b54eaf52eb?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80" srcset="https://images.unsplash.com/photo-1640273296013-e4b54eaf52eb?auto=format&amp;fit=crop&amp;w=700&amp;h=900&amp;q=80 700w, https://images.unsplash.com/photo-1640273296013-e4b54eaf52eb?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80 1100w, https://images.unsplash.com/photo-1640273296013-e4b54eaf52eb?auto=format&amp;fit=crop&amp;w=1600&amp;h=2040&amp;q=80 1600w" sizes="(max-width:900px) 70vw, 34vw" width="1100" height="1400" loading="lazy" decoding="async" alt="A man and a woman holding hands as the sun sets"></div></div>
+        <div class="shot has-ph k-wide"><div class="ph"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="https://images.unsplash.com/photo-1640273296013-e4b54eaf52eb?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80" data-srcset="https://images.unsplash.com/photo-1640273296013-e4b54eaf52eb?auto=format&amp;fit=crop&amp;w=700&amp;h=900&amp;q=80 700w, https://images.unsplash.com/photo-1640273296013-e4b54eaf52eb?auto=format&amp;fit=crop&amp;w=1100&amp;h=1400&amp;q=80 1100w, https://images.unsplash.com/photo-1640273296013-e4b54eaf52eb?auto=format&amp;fit=crop&amp;w=1600&amp;h=2040&amp;q=80 1600w" sizes="(max-width:900px) 70vw, 34vw" width="1100" height="1400" loading="lazy" decoding="async" alt="A man and a woman holding hands as the sun sets"></div></div>
       </div>
     </div>
     <div class="hs-nav">
@@ -1344,7 +1350,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     <div class="j3-grid">
       <div class="j3-stage" data-j3d data-variant="her">
         <span class="j3-badge">3D</span>
-        <img class="j3-poster" src="../img/bottle-her.webp" width="1200" height="1760" alt="The Saffra for her jar: a slim square chrome jar with a holographic planet on the label" loading="lazy">
+        <img class="j3-poster" src="../img/bottle-her.webp" srcset="../img/bottle-her-480.webp 480w, ../img/bottle-her-900.webp 900w, ../img/bottle-her.webp 1200w" sizes="(max-width:700px) 62vw, 30vw" width="1200" height="1760" alt="The Saffra for her jar: a slim square chrome jar with a holographic planet on the label" loading="lazy">
         <div class="j3-canvas" role="img" aria-label="A 3D model of the Saffra jar that you can drag to spin"></div>
         <p class="j3-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 3.2 0 1 0 16 0"/><path d="M17.5 9.2 20 12l-3 2"/><path d="M12 4v9"/></svg>Drag to spin</p>
       </div>
@@ -1363,9 +1369,9 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
       </div>
     </div>
     <div class="j3-shots">
-      <figure><img src="../img/lid-top.webp" width="1600" height="1600" alt="The jar seen from above: a planet and its ring raised on the mirror cap" loading="lazy"><figcaption>A planet on the cap<small>Raised in the metal, so you can find it in the dark.</small></figcaption></figure>
-      <figure><img src="../img/seal-back.webp" width="1600" height="1600" alt="The back of the jar: a holographic seal with a QR code across the cap seam, above the Supplement Facts panel" loading="lazy"><figcaption>A code no other jar has<small>Scan the seal on the back to check yours.</small></figcaption></figure>
-      <figure class="wide"><img src="../img/set.jpg" width="2400" height="1800" alt="The for her and for him jars side by side" loading="lazy"><figcaption>Made as a pair<small>Lavender for her. Blue for him. One shelf.</small></figcaption></figure>
+      <figure><img src="../img/lid-top.webp" srcset="../img/lid-top-480.webp 480w, ../img/lid-top-900.webp 900w, ../img/lid-top.webp 1600w" sizes="(max-width:900px) 92vw, 32vw" width="1600" height="1600" alt="The jar seen from above: a planet and its ring raised on the mirror cap" loading="lazy"><figcaption>A planet on the cap<small>Raised in the metal, so you can find it in the dark.</small></figcaption></figure>
+      <figure><img src="../img/seal-back.webp" srcset="../img/seal-back-480.webp 480w, ../img/seal-back-900.webp 900w, ../img/seal-back.webp 1600w" sizes="(max-width:900px) 92vw, 32vw" width="1600" height="1600" alt="The back of the jar: a holographic seal with a QR code across the cap seam, above the Supplement Facts panel" loading="lazy"><figcaption>A code no other jar has<small>Scan the seal on the back to check yours.</small></figcaption></figure>
+      <figure class="wide"><img src="../img/set.jpg" srcset="../img/set-480.jpg 480w, ../img/set-900.jpg 900w, ../img/set.jpg 2400w" sizes="(max-width:900px) 92vw, 48vw" width="2400" height="1800" alt="The for her and for him jars side by side" loading="lazy"><figcaption>Made as a pair<small>Lavender for her. Blue for him. One shelf.</small></figcaption></figure>
     </div>
   </div>
 </section>
@@ -1417,7 +1423,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     </div>
     <div class="products">
       <article class="card her">
-        <img src="../img/bottle-her.webp" width="1200" height="1760" alt="Saffra For Her jar">
+        <img loading="lazy" decoding="async" src="../img/bottle-her.webp" srcset="../img/bottle-her-480.webp 480w, ../img/bottle-her-900.webp 900w, ../img/bottle-her.webp 1200w" sizes="(max-width:700px) 62vw, 30vw" width="1200" height="1760" alt="Saffra For Her jar">
         <div class="info">
           <h3>Saffra <i>for her</i></h3>
           <ul><li>Saffron extract <b>30 mg</b></li><li>Fenugreek seed extract <b>600 mg</b></li><li>L-theanine, B6, folate, B12, D3 <b>+5</b></li></ul>
@@ -1426,7 +1432,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
         </div>
       </article>
       <article class="card him">
-        <img src="../img/bottle-him.webp" width="1200" height="1760" alt="Saffra For Him jar">
+        <img loading="lazy" decoding="async" src="../img/bottle-him.webp" srcset="../img/bottle-him-480.webp 480w, ../img/bottle-him-900.webp 900w, ../img/bottle-him.webp 1200w" sizes="(max-width:700px) 62vw, 30vw" width="1200" height="1760" alt="Saffra For Him jar">
         <div class="info">
           <h3>Saffra <i>for him</i></h3>
           <ul><li>Saffron extract <b>30 mg</b></li><li>Fenugreek seed extract <b>600 mg</b></li><li>Zinc, selenium, vitamin E, B12, D3 <b>+5</b></li></ul>
@@ -1437,7 +1443,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     </div>
     <p class="renew" style="margin-top:14px">Monthly plans renew every 30 days at the price shown until you cancel. Skip or cancel anytime.</p>
     <div class="two">
-      <img src="../img/set.jpg" width="2400" height="1800" alt="The Saffra For Her and For Him jars side by side, a ring of light around their caps" loading="lazy">
+      <img src="../img/set.jpg" srcset="../img/set-480.jpg 480w, ../img/set-900.jpg 900w, ../img/set.jpg 2400w" sizes="(max-width:900px) 92vw, 48vw" width="2400" height="1800" alt="The Saffra For Her and For Him jars side by side, a ring of light around their caps" loading="lazy">
       <div class="twobody">
         <div class="l">
           <span class="tag">Best value</span>
@@ -1507,7 +1513,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
           <tr><td>Vitamin D3</td><td>25 mcg</td><td>Mood, muscles and immune health.</td></tr>
         </tbody>
       </table></div>
-      <div class="pic"><img src="../img/bottle-her.webp" width="1200" height="1760" alt="" loading="lazy"></div>
+      <div class="pic"><img src="../img/bottle-her.webp" srcset="../img/bottle-her-480.webp 480w, ../img/bottle-her-900.webp 900w, ../img/bottle-her.webp 1200w" sizes="(max-width:700px) 62vw, 30vw" width="1200" height="1760" alt="" loading="lazy"></div>
     </div>
     <div class="formula" id="p-him" role="tabpanel" aria-labelledby="tab-him" hidden>
       <div class="tablewrap"><table>
@@ -1522,7 +1528,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
           <tr><td>Vitamin D3</td><td>25 mcg</td><td>Mood, muscles and immune health.</td></tr>
         </tbody>
       </table></div>
-      <div class="pic"><img src="../img/bottle-him.webp" width="1200" height="1760" alt="" loading="lazy"></div>
+      <div class="pic"><img src="../img/bottle-him.webp" srcset="../img/bottle-him-480.webp 480w, ../img/bottle-him-900.webp 900w, ../img/bottle-him.webp 1200w" sizes="(max-width:700px) 62vw, 30vw" width="1200" height="1760" alt="" loading="lazy"></div>
     </div>
     <p class="muted" style="margin-top:26px;font-size:15px">Pectin base. Vegan. Blood orange and honey flavor. No artificial colors or flavors. <a href="../science/">Read the studies</a></p>
   </div>
@@ -1745,7 +1751,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     <div class="wrap">
       <p class="crumb"><a href="#shop">Shop</a> / Saffra for her</p>
       <div class="top">
-        <div class="gal" data-j3scope><div class="stage her" data-j3d data-variant="her"><img src="../img/bottle-her.webp" width="1200" height="1760" alt="Saffra for her jar"><div class="j3-canvas" role="img" aria-label="A 3D model of the Saffra for her jar that you can drag to spin"></div><p class="j3-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 3.2 0 1 0 16 0"/><path d="M17.5 9.2 20 12l-3 2"/><path d="M12 4v9"/></svg>Drag to spin</p></div><div class="thumbs" role="group" aria-label="Product images"><button type="button" class="t3d" data-shot3d aria-pressed="true" aria-label="Spin the jar in 3D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>3D</button><button type="button" data-shot="../img/bottle-her.webp" aria-pressed="false" aria-label="Show the jar"><img src="../img/bottle-her.webp" alt="" loading="lazy"></button><button type="button" data-shot="../img/open-her.webp" aria-pressed="false" aria-label="Show the jar with its cap lifted"><img src="../img/open-her.webp" alt="" loading="lazy"></button><button type="button" data-shot="../img/seal-back.webp" aria-pressed="false" aria-label="Show the seal on the back of the jar"><img src="../img/seal-back.webp" alt="" loading="lazy"></button><button type="button" data-shot="../img/set.jpg" aria-pressed="false" aria-label="Show the set for two"><img src="../img/set.jpg" alt="" loading="lazy"></button></div></div>
+        <div class="gal" data-j3scope><div class="stage her" data-j3d data-variant="her"><img loading="lazy" decoding="async" src="../img/bottle-her.webp" srcset="../img/bottle-her-480.webp 480w, ../img/bottle-her-900.webp 900w, ../img/bottle-her.webp 1200w" sizes="(max-width:700px) 62vw, 30vw" width="1200" height="1760" alt="Saffra for her jar"><div class="j3-canvas" role="img" aria-label="A 3D model of the Saffra for her jar that you can drag to spin"></div><p class="j3-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 3.2 0 1 0 16 0"/><path d="M17.5 9.2 20 12l-3 2"/><path d="M12 4v9"/></svg>Drag to spin</p></div><div class="thumbs" role="group" aria-label="Product images"><button type="button" class="t3d" data-shot3d aria-pressed="true" aria-label="Spin the jar in 3D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>3D</button><button type="button" data-shot="../img/bottle-her.webp" aria-pressed="false" aria-label="Show the jar"><img src="../img/bottle-her.webp" srcset="../img/bottle-her-480.webp 480w, ../img/bottle-her-900.webp 900w, ../img/bottle-her.webp 1200w" sizes="(max-width:700px) 62vw, 30vw" alt="" loading="lazy"></button><button type="button" data-shot="../img/open-her.webp" aria-pressed="false" aria-label="Show the jar with its cap lifted"><img src="../img/open-her.webp" srcset="../img/open-her-480.webp 480w, ../img/open-her-900.webp 900w, ../img/open-her.webp 1200w" sizes="(max-width:700px) 62vw, 30vw" alt="" loading="lazy"></button><button type="button" data-shot="../img/seal-back.webp" aria-pressed="false" aria-label="Show the seal on the back of the jar"><img src="../img/seal-back.webp" srcset="../img/seal-back-480.webp 480w, ../img/seal-back-900.webp 900w, ../img/seal-back.webp 1600w" sizes="(max-width:900px) 92vw, 32vw" alt="" loading="lazy"></button><button type="button" data-shot="../img/set.jpg" aria-pressed="false" aria-label="Show the set for two"><img src="../img/set.jpg" srcset="../img/set-480.jpg 480w, ../img/set-900.jpg 900w, ../img/set.jpg 2400w" sizes="(max-width:900px) 92vw, 48vw" alt="" loading="lazy"></button></div></div>
         <div class="buy">
           <p class="eyebrow">Daily intimacy gummies</p>
           <h1>Saffra <i>for her</i></h1>
@@ -1807,7 +1813,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     <div class="wrap">
       <p class="crumb"><a href="#shop">Shop</a> / Saffra for him</p>
       <div class="top">
-        <div class="gal" data-j3scope><div class="stage him" data-j3d data-variant="him"><img src="../img/bottle-him.webp" width="1200" height="1760" alt="Saffra for him jar"><div class="j3-canvas" role="img" aria-label="A 3D model of the Saffra for him jar that you can drag to spin"></div><p class="j3-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 3.2 0 1 0 16 0"/><path d="M17.5 9.2 20 12l-3 2"/><path d="M12 4v9"/></svg>Drag to spin</p></div><div class="thumbs" role="group" aria-label="Product images"><button type="button" class="t3d" data-shot3d aria-pressed="true" aria-label="Spin the jar in 3D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>3D</button><button type="button" data-shot="../img/bottle-him.webp" aria-pressed="false" aria-label="Show the jar"><img src="../img/bottle-him.webp" alt="" loading="lazy"></button><button type="button" data-shot="../img/open-him.webp" aria-pressed="false" aria-label="Show the jar with its cap lifted"><img src="../img/open-him.webp" alt="" loading="lazy"></button><button type="button" data-shot="../img/seal-back.webp" aria-pressed="false" aria-label="Show the seal on the back of the jar"><img src="../img/seal-back.webp" alt="" loading="lazy"></button><button type="button" data-shot="../img/set.jpg" aria-pressed="false" aria-label="Show the set for two"><img src="../img/set.jpg" alt="" loading="lazy"></button></div></div>
+        <div class="gal" data-j3scope><div class="stage him" data-j3d data-variant="him"><img loading="lazy" decoding="async" src="../img/bottle-him.webp" srcset="../img/bottle-him-480.webp 480w, ../img/bottle-him-900.webp 900w, ../img/bottle-him.webp 1200w" sizes="(max-width:700px) 62vw, 30vw" width="1200" height="1760" alt="Saffra for him jar"><div class="j3-canvas" role="img" aria-label="A 3D model of the Saffra for him jar that you can drag to spin"></div><p class="j3-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 3.2 0 1 0 16 0"/><path d="M17.5 9.2 20 12l-3 2"/><path d="M12 4v9"/></svg>Drag to spin</p></div><div class="thumbs" role="group" aria-label="Product images"><button type="button" class="t3d" data-shot3d aria-pressed="true" aria-label="Spin the jar in 3D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>3D</button><button type="button" data-shot="../img/bottle-him.webp" aria-pressed="false" aria-label="Show the jar"><img src="../img/bottle-him.webp" srcset="../img/bottle-him-480.webp 480w, ../img/bottle-him-900.webp 900w, ../img/bottle-him.webp 1200w" sizes="(max-width:700px) 62vw, 30vw" alt="" loading="lazy"></button><button type="button" data-shot="../img/open-him.webp" aria-pressed="false" aria-label="Show the jar with its cap lifted"><img src="../img/open-him.webp" srcset="../img/open-him-480.webp 480w, ../img/open-him-900.webp 900w, ../img/open-him.webp 1200w" sizes="(max-width:700px) 62vw, 30vw" alt="" loading="lazy"></button><button type="button" data-shot="../img/seal-back.webp" aria-pressed="false" aria-label="Show the seal on the back of the jar"><img src="../img/seal-back.webp" srcset="../img/seal-back-480.webp 480w, ../img/seal-back-900.webp 900w, ../img/seal-back.webp 1600w" sizes="(max-width:900px) 92vw, 32vw" alt="" loading="lazy"></button><button type="button" data-shot="../img/set.jpg" aria-pressed="false" aria-label="Show the set for two"><img src="../img/set.jpg" srcset="../img/set-480.jpg 480w, ../img/set-900.jpg 900w, ../img/set.jpg 2400w" sizes="(max-width:900px) 92vw, 48vw" alt="" loading="lazy"></button></div></div>
         <div class="buy">
           <p class="eyebrow">Daily intimacy gummies</p>
           <h1>Saffra <i>for him</i></h1>
@@ -2179,7 +2185,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     </form>
     <div id="vf-out" class="vf-out" role="status" aria-live="polite" hidden></div>
     <div class="vf-how">
-      <figure><img src="../img/seal-back.webp" width="1600" height="1600" alt="The holographic seal on the back of a Saffra jar, with its QR code on the cap and the code printed below" loading="lazy"></figure>
+      <figure><img src="../img/seal-back.webp" srcset="../img/seal-back-480.webp 480w, ../img/seal-back-900.webp 900w, ../img/seal-back.webp 1600w" sizes="(max-width:900px) 92vw, 32vw" width="1600" height="1600" alt="The holographic seal on the back of a Saffra jar, with its QR code on the cap and the code printed below" loading="lazy"></figure>
       <ol>
         <li><div><b>Find the seal</b><span>It is the holographic strip on the back of the jar, across the seam between cap and jar. It should be unbroken when your jar arrives.</span></div></li>
         <li><div><b>Scan it</b><span>Point your phone camera at the QR code and tap the link. No app needed.</span></div></li>
@@ -2759,7 +2765,7 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
     <div class="wrap wide-col">
       <div class="dlhero">
         <div class="head" style="margin:0"><p class="eyebrow">Get the app</p><h1 style="font-size:clamp(40px,6.4vw,72px)">Saffra Together, <i style="font-style:italic;color:var(--saffron)">on your phone.</i></h1><p class="lead muted">Daily check-ins, history, trivia, truth or dare and ideas for tonight. Free, private and made for two.</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn" id="dl-install">Install the app</button><a class="btn ghost" href="../app/">Open in the browser</a></div><p class="muted" id="dl-msg" role="status" style="font-size:14.5px;min-height:22px"></p></div>
-        <div class="phone" aria-hidden="true"><img class="ic" src="../img/icon-180.png" alt="" width="54" height="54"><b>Good evening</b><i class="g"></i><i></i><i></i><i></i><i class="g" style="width:40%"></i><i></i></div>
+        <div class="phone" aria-hidden="true"><img loading="lazy" decoding="async" class="ic" src="../img/icon-180.png" alt="" width="54" height="54"><b>Good evening</b><i class="g"></i><i></i><i></i><i></i><i class="g" style="width:40%"></i><i></i></div>
       </div>
       <div class="qr"><svg role="img" aria-label="QR code that opens the app download page" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 164" class="segno"><g transform="scale(4)"><path fill="#efe9f1" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#4c112d" d="M2 2.5h7m1 0h1m1 0h1m1 0h5m2 0h2m5 0h3m1 0h7m-37 1h1m5 0h1m5 0h1m2 0h1m3 0h1m1 0h1m1 0h4m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m4 0h3m2 0h2m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m5 0h1m1 0h1m1 0h1m3 0h5m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m4 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h2m3 0h1m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m2 0h1m4 0h1m4 0h1m1 0h2m3 0h1m-29 1h1m3 0h1m1 0h8m1 0h2m3 0h1m7 0h6m2 0h1m-36 1h2m2 0h1m1 0h2m2 0h3m4 0h2m1 0h2m1 0h5m3 0h1m2 0h1m-36 1h1m2 0h2m1 0h1m1 0h1m1 0h2m2 0h2m3 0h1m1 0h5m1 0h1m1 0h1m1 0h1m2 0h1m-33 1h2m3 0h3m1 0h1m2 0h4m1 0h3m1 0h1m2 0h1m5 0h4m-33 1h2m1 0h1m5 0h1m1 0h1m2 0h2m1 0h3m4 0h5m2 0h3m-37 1h1m1 0h1m6 0h2m1 0h5m1 0h1m2 0h1m1 0h1m3 0h2m3 0h2m-32 1h2m1 0h2m1 0h1m4 0h3m1 0h1m5 0h2m1 0h2m2 0h5m-35 1h2m1 0h3m2 0h1m3 0h1m2 0h4m1 0h1m1 0h1m5 0h5m1 0h3m-36 1h3m1 0h4m2 0h2m1 0h1m3 0h2m2 0h1m1 0h1m4 0h3m1 0h2m1 0h1m-37 1h1m1 0h3m2 0h2m1 0h3m3 0h2m1 0h2m4 0h4m3 0h4m-35 1h2m1 0h6m2 0h1m3 0h1m1 0h1m1 0h2m4 0h3m2 0h2m1 0h1m-35 1h4m4 0h2m1 0h2m1 0h1m2 0h1m3 0h1m2 0h1m2 0h1m3 0h1m2 0h2m-36 1h1m4 0h2m2 0h1m5 0h1m1 0h1m1 0h1m1 0h3m4 0h4m1 0h2m-35 1h1m1 0h3m4 0h2m3 0h5m3 0h2m2 0h4m1 0h2m2 0h1m-36 1h1m2 0h8m1 0h1m1 0h2m2 0h1m1 0h8m3 0h4m-35 1h1m2 0h1m4 0h4m1 0h2m1 0h1m4 0h1m1 0h2m1 0h3m1 0h3m1 0h3m-36 1h2m3 0h1m1 0h7m1 0h1m3 0h1m3 0h1m5 0h2m1 0h4m-37 1h1m1 0h1m5 0h3m6 0h3m2 0h1m1 0h1m1 0h3m3 0h1m-29 1h1m1 0h2m5 0h3m1 0h1m1 0h1m2 0h2m3 0h1m1 0h1m1 0h1m-24 1h3m1 0h2m1 0h7m1 0h1m2 0h1m1 0h3m3 0h1m1 0h1m-37 1h4m2 0h2m1 0h6m1 0h2m2 0h2m6 0h8m-28 1h2m2 0h5m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m3 0h1m-33 1h7m1 0h3m1 0h4m1 0h1m2 0h1m2 0h1m4 0h1m1 0h1m1 0h1m-33 1h1m5 0h1m3 0h1m1 0h1m4 0h4m1 0h3m1 0h1m1 0h1m3 0h5m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m2 0h2m2 0h1m1 0h1m3 0h9m-37 1h1m1 0h3m1 0h1m4 0h1m1 0h1m2 0h2m1 0h3m2 0h1m1 0h6m1 0h1m1 0h1m-36 1h1m1 0h3m1 0h1m5 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m2 0h3m-36 1h1m5 0h1m2 0h6m2 0h2m2 0h4m2 0h1m2 0h1m1 0h1m1 0h2m-36 1h7m1 0h3m1 0h1m1 0h2m1 0h6m1 0h1m4 0h1m1 0h1m2 0h3"/></g></svg><div><b>On a computer?</b><span class="muted">Point your phone's camera at this code to open the download page on your phone.</span></div></div>
       <div class="dl">
@@ -2823,8 +2829,8 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
       </div>
       <div style="display:grid;gap:14px">
         <h3>Packaging</h3>
-        <img src="../img/duo-dark.jpg" width="2400" height="1800" alt="The For Her and For Him jars with their caps lifted, showing the foil seals" style="border-radius:var(--r)">
-        <img src="../img/set.jpg" width="2400" height="1800" alt="The For Her and For Him jars side by side" style="border-radius:var(--r)" loading="lazy">
+        <img loading="lazy" decoding="async" src="../img/duo-dark.jpg" srcset="../img/duo-dark-480.jpg 480w, ../img/duo-dark-900.jpg 900w, ../img/duo-dark.jpg 2400w" sizes="(max-width:900px) 92vw, 48vw" width="2400" height="1800" alt="The For Her and For Him jars with their caps lifted, showing the foil seals" style="border-radius:var(--r)">
+        <img src="../img/set.jpg" srcset="../img/set-480.jpg 480w, ../img/set-900.jpg 900w, ../img/set.jpg 2400w" sizes="(max-width:900px) 92vw, 48vw" width="2400" height="1800" alt="The For Her and For Him jars side by side" style="border-radius:var(--r)" loading="lazy">
         <p class="muted">A slim square jar in liquid chrome with a flush mirror cap. The label is silver chrome film with a holographic foil planet, an orbit line that runs around the jar, and a colour fade at the base, lavender for her and blue for him. Type is dark ink and kept clean. A holographic seal with its own QR code crosses the cap seam on the back.</p>
       </div>
       <div>
@@ -3539,9 +3545,13 @@ body.searching .srch{display:block}body.searching{overflow:hidden}
 (function(){var hs=document.getElementById('hs');if(!hs)return;
 var sl=[].slice.call(hs.querySelectorAll('.hs-slide')),dots=[].slice.call(hs.querySelectorAll('.hs-dots button')),glow=hs.querySelector('.hs-glow'),pb=hs.querySelector('.hs-pause'),cur=0,user=false,t;
 function inert(){sl.forEach(function(x,i){if(i===cur){x.removeAttribute('inert');x.removeAttribute('aria-hidden');}else{x.setAttribute('inert','');x.setAttribute('aria-hidden','true');}});}
-function go(n){n=(n+sl.length)%sl.length;if(n===cur)return;var o=sl[cur];o.classList.remove('on');o.classList.add('out');clearTimeout(t);t=setTimeout(function(){sl.forEach(function(x){x.classList.remove('out');});},430);
+function go(n){n=(n+sl.length)%sl.length;if(n===cur)return;hyd(n);hyd(n+1);hyd(n-1);var o=sl[cur];o.classList.remove('on');o.classList.add('out');clearTimeout(t);t=setTimeout(function(){sl.forEach(function(x){x.classList.remove('out');});},430);
 dots[cur].classList.remove('on');dots[cur].removeAttribute('aria-current');cur=n;sl[cur].classList.add('on');dots[cur].classList.add('on');dots[cur].setAttribute('aria-current','true');glow.style.backgroundColor=sl[cur].getAttribute('data-tone');inert();}
 inert();
+function hyd(n){n=(n+sl.length)%sl.length;[].forEach.call(sl[n].querySelectorAll('img[data-src]'),function(i){i.srcset=i.getAttribute('data-srcset')||'';i.src=i.getAttribute('data-src');i.removeAttribute('data-src');i.removeAttribute('data-srcset');});}
+function soon(){hyd(cur+1);}
+if(document.readyState==='complete')setTimeout(soon,1500);else window.addEventListener('load',function(){setTimeout(soon,1500);});
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){hs.classList.toggle('off',!e[0].isIntersecting);}).observe(hs);}
 dots.forEach(function(d,i){d.addEventListener('click',function(){go(i);});d.querySelector('i').addEventListener('animationend',function(){if(i===cur)go(cur+1);});});
 [].forEach.call(hs.querySelectorAll('.hs-arrow[data-dir]'),function(b){b.addEventListener('click',function(){go(cur+(+b.getAttribute('data-dir')));});});
 function setP(){hs.classList.toggle('paused',user||hs.matches(':hover')||hs.contains(document.activeElement));}
@@ -3563,7 +3573,10 @@ document.addEventListener('visibilitychange',function(){hs.classList.toggle('pau
   function start(el){ if(el._j3)return el._j3; if(!gl()){el.classList.add('nogl');return el._j3=Promise.reject();}
     return el._j3=load().then(function(m){return m.mount(el.querySelector('.j3-canvas'),{variant:el.getAttribute('data-variant'),base:'../img/',tex:innerWidth<700?1600:2560,auto:!rm,float:!rm});}).then(function(api){el.classList.add('live');return api;});
   }
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);start(e.target).catch(function(){e.target.classList.add('nogl');});}});},{rootMargin:'250px'});
+  /* wait until the page itself has finished loading and the browser is idle */
+  function calm(fn){var late=window.matchMedia&&matchMedia('(max-width:700px)').matches?1500:0;function go(){setTimeout(function(){if('requestIdleCallback' in window)requestIdleCallback(fn,{timeout:1800});else setTimeout(fn,400);},late);}
+    if(document.readyState==='complete')go();else window.addEventListener('load',function(){setTimeout(go,300);},{once:true});}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);calm(function(){start(e.target).catch(function(){e.target.classList.add('nogl');});});}});},{rootMargin:'250px'});
   els.forEach(function(el){io.observe(el);el.addEventListener('pointerdown',function(){var t=el.querySelector('.j3-hint');if(t)t.style.display='none';},{once:true});});
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-j3v],[data-j3f],[data-j3lid]'); if(!b)return;

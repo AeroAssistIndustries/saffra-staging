@@ -67,7 +67,7 @@ def page(v):
     k=d.index('<main id="site"'); d=d[:k]+blk+'\n'+d[k:]
     d=re.sub(r'<html([^>]*)>',lambda m:'<html%s data-page="%s">'%(m.group(1),v),d,count=1)
     d=re.sub(r'<body([^>]*)>',lambda m:'<body%s data-view="%s">'%(re.sub(r'\s*data-view="[^"]*"','',m.group(1)),v),d,count=1)
-    d=re.sub(r'''(["'(])(img|fonts)/''',r'\1../\2/',d)
+    d=re.sub(r'''(["'(]|\dw, )(img|fonts)/''',r'\1../\2/',d)
     d=d.replace('href="manifest.webmanifest"','href="../manifest.webmanifest"').replace("register('sw.js')","register('../sw.js')")
     d=d.replace('<a class="logo" href="#top"','<a class="logo" href="../"')
     return d
@@ -84,6 +84,7 @@ open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<url
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n'%BASE)
 if API:
     os.makedirs(OUT+'/api',exist_ok=True)
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'htaccess-live'),OUT+'/.htaccess')
     php=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'submit.php')).read() if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'submit.php')) else open('/home/claude/build/live-api/submit.php').read()
     dom=re.sub(r'^https?://(www\.)?','',BASE).strip('/').split('/')[0]
     open(OUT+'/api/submit.php','w').write(php.replace('__DOMAIN__',dom).replace('__NOTIFY_EMAIL__',os.environ.get('SAFFRA_NOTIFY','__NOTIFY_EMAIL__')))
